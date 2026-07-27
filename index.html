@@ -8,7 +8,30 @@
 </head>
 <body>
   <h1>Bhajan Lyrics Viewer</h1>
-  <p>This is a starter page. Your team will replace this with the real thing.</p>
+
+  <label for="bhajan-select">Choose a bhajan:</label>
+  <select id="bhajan-select">
+    <option value="">-- Select a bhajan --</option>
+  </select>
+
+  <div id="lyrics-display">
+    <p id="placeholder-message">Pick a bhajan from the dropdown to see its lyrics.</p>
+
+    <div id="lyrics-content" hidden>
+      <h2 id="bhajan-title"></h2>
+
+      <div class="lyrics-column">
+        <h3>Gujarati</h3>
+        <p id="lyrics-gujarati"></p>
+      </div>
+
+      <div class="lyrics-column">
+        <h3>English Transliteration</h3>
+        <p id="lyrics-english"></p>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

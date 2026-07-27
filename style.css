@@ -4,4 +4,77 @@ body {
   font-family: Arial, sans-serif;
   padding: 20px;
   line-height: 1.5;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #222;
+}
+
+h1 {
+  text-align: center;
+}
+
+/* ---- Dropdown ---- */
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+#bhajan-select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  margin-bottom: 24px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* ---- Lyrics display ---- */
+
+#lyrics-display {
+  border-top: 2px solid #eee;
+  padding-top: 20px;
+}
+
+#placeholder-message {
+  color: #777;
+  font-style: italic;
+  text-align: center;
+}
+
+#bhajan-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.lyrics-column {
+  margin-bottom: 24px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.lyrics-column h3 {
+  margin-top: 0;
+  color: #555;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Gujarati script needs a font that renders it clearly and at a
+   comfortable reading size, since the shapes are more detailed
+   than Latin letters. */
+#lyrics-gujarati {
+  font-family: "Noto Sans Gujarati", "Shruti", sans-serif;
+  font-size: 1.3rem;
+  white-space: pre-line;
+}
+
+#lyrics-english {
+  font-size: 1.1rem;
+  white-space: pre-line;
+  color: #333;
 }
