@@ -13,6 +13,36 @@ body {
   display: none;
 }
 
+/* The difficulty / card set controls. */
+#settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+#settings select,
+#settings button {
+  font-size: 16px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #b3541e;
+}
+
+#settings button {
+  background: #8c2f1f;
+  color: #fff;
+  border-color: #8c2f1f;
+  cursor: pointer;
+}
+
+#set-description {
+  max-width: 640px;
+  margin: 10px auto;
+  color: #6b4a34;
+}
+
 /* The row of numbers above the board. */
 #stats {
   display: flex;
@@ -21,38 +51,73 @@ body {
   font-size: 18px;
 }
 
-/* The board is a grid: 4 columns of equal width. */
+/* The board is a grid. JavaScript sets --columns to 4, 5 or 6 depending on
+   the difficulty the player picked. */
 #board {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--columns, 4), 1fr);
   gap: 10px;
-  max-width: 480px;
+  max-width: 760px;
   margin: 20px auto;
 }
 
 /* Every card is a button so it works with the mouse AND the keyboard. */
 .card {
   aspect-ratio: 3 / 4;
-  font-size: 32px;
   border: 2px solid #b3541e;
   border-radius: 10px;
   background: #e8892b;
-  color: transparent;   /* face-down: hide the label */
   cursor: pointer;
+  padding: 4px;
+  overflow: hidden;
 }
 
-/* A card that is face up shows its label on a light background. */
+/* The face is hidden while the card is face down. */
+.card-face {
+  display: none;
+  font-size: clamp(11px, 1.6vw, 16px);
+  line-height: 1.25;
+  color: #4a1d1d;
+}
+
+/* Symbol cards are short, so they can be much bigger. */
+.card-face:not(.card-portrait) {
+  word-break: break-word;
+}
+
+/* The placeholder portrait frame, used until real photos are added. */
+.card-portrait {
+  font-weight: 700;
+  font-size: clamp(14px, 2.4vw, 22px);
+  border: 2px solid #c9a227;
+  border-radius: 50% 50% 8px 8px;
+  padding: 10px 6px;
+}
+
+.card-face img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* A card that is face up shows its face on a light background. */
 .card.is-face-up {
   background: #fffdf7;
-  color: #4a1d1d;
+}
+
+.card.is-face-up .card-face {
+  display: block;
 }
 
 /* A matched pair stays face up and turns green. */
 .card.is-matched {
   background: #eaf7e8;
   border-color: #4a8a3c;
-  color: #2c5a22;
   cursor: default;
+}
+
+.card.is-matched .card-face {
+  display: block;
+  color: #2c5a22;
 }
 
 /* The congratulations panel. */
