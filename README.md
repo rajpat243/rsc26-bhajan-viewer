@@ -50,8 +50,16 @@ This is the most code-heavy project of the four — it needs to keep track of th
    ```
    git pull
    ```
-2. Open the `index.html` file in your web browser (double-click it, or drag it into a browser window) to see the current page.
+2. Open the `index.html` file in your web browser (double-click it, or drag it into a browser window) to play the game. There is nothing to install and no server to start — and because nothing is loaded from the internet, it works with the wifi off. That matters: the gala wifi may not be reliable.
 3. Make your changes to `index.html`, `style.css`, and `script.js`.
+
+   **Where things live in `script.js`** — the file is split into numbered parts with a comment header on each:
+   - **Part 1 — the content.** All five card sets (Satsang Words, Gujarati Words, Festivals & Utsavs, Scriptures & Books, Gurus & Sants). This is the Content team's section. Each pair is one line, so you can add or remove pairs without touching any other code.
+   - **Part 2 — the difficulty levels.** Grid size, how long a wrong guess stays visible, the countdown, and how the points work.
+   - **Part 10 — the matching logic.** The heart of the game: flipping, comparing two cards, and scoring.
+
+   ⚠️ **Content team, before the gala:** every name, term and fact in Part 1 was drafted from common sources but has *not* been checked by a person. Lines marked `VERIFY` need the closest look. Please read them against a trusted source and fix anything that is off — and if you can't confirm a line, delete it rather than guess. The game copes fine with a shorter set.
+
 4. Save your work with git as you go, using these four commands:
    ```
    git add .
