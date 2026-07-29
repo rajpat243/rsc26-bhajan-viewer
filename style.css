@@ -1,7 +1,43 @@
-/* This is where your team writes your styles */
+/* Memory Match - plain CSS, no frameworks. */
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: system-ui, sans-serif;
+  background: #fff8ee;
+  color: #4a1d1d;
+  text-align: center;
   padding: 20px;
-  line-height: 1.5;
+}
+
+/* The board is a grid: 4 columns of equal width. */
+#board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 480px;
+  margin: 20px auto;
+}
+
+/* Every card is a button so it works with the mouse AND the keyboard. */
+.card {
+  aspect-ratio: 3 / 4;
+  font-size: 32px;
+  border: 2px solid #b3541e;
+  border-radius: 10px;
+  background: #e8892b;
+  color: transparent;   /* face-down: hide the label */
+  cursor: pointer;
+}
+
+/* A card that is face up shows its label on a light background. */
+.card.is-face-up {
+  background: #fffdf7;
+  color: #4a1d1d;
+}
+
+/* A matched pair stays face up and turns green. */
+.card.is-matched {
+  background: #eaf7e8;
+  border-color: #4a8a3c;
+  color: #2c5a22;
+  cursor: default;
 }
