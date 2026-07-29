@@ -1,7 +1,23 @@
-// Memory Match
-// Plain JavaScript. No frameworks, no build step, no internet needed.
+// ===========================================================================
+// MEMORY MATCH
+// Plain JavaScript. No frameworks, no build step, no npm, nothing downloaded
+// from the internet. Double-click index.html and it runs.
 //
-// Stage 3: difficulty levels + selectable card sets.
+// HOW TO READ THIS FILE
+// It is split into numbered parts. If you are new to JavaScript, start at
+// PART 1 (the content, which is just lists) and PART 10 (the matching logic,
+// which is the heart of the game). Everything else is rules and polish.
+//
+// WHAT MAKES THIS HARDER THAN A NORMAL MEMORY GAME
+// 1. The two halves of a pair never look the same. You cannot match by shape;
+//    you have to know that "Vairagya" goes with "Detachment from worldly
+//    things". Remembering where a card is only gets you half way.
+// 2. Points, not just a timer. A run of correct matches is worth more, and a
+//    wrong guess costs you.
+// 3. The harder levels flip cards back faster, put you on a countdown, and on
+//    Expert they quietly move the unmatched cards around mid-game.
+// ===========================================================================
+
 
 // ===========================================================================
 // PART 1 - THE CONTENT
@@ -10,220 +26,319 @@
 // >>> CONTENT LEAD: this whole section is yours. <<<
 //
 // Every card set is a list of PAIRS. Each pair has two sides:
-//   a = what shows on one card
-//   b = what shows on its partner card
-// The game matches them by their position in the list, so the two sides do
-// NOT have to look alike -- that is how "term <-> meaning" works.
+//   a = what shows on one card   (the short prompt)
+//   b = what shows on its partner (the answer)
+// The game matches them by their position in the list, so the two sides are
+// deliberately NOT alike. That is the whole point: the player has to know the
+// connection, not just spot a matching picture.
 //
 // To add a pair, copy a line and change the text. To remove one, delete the
-// line. Nothing else in the file needs to change.
+// whole line. Nothing else in this file needs to change. If a set ends up too
+// small for a grid size, the game notices and drops to a smaller grid on its
+// own, so you can never break it by removing a line.
 //
 // !!! ACCURACY CHECK REQUIRED BEFORE THE GALA !!!
-// Every guru name, sant name, murti name and mandir name below was written
-// from widely-published, commonly-used satsang sources, but it has NOT been
-// checked by a person. Getting a name or spelling wrong is disrespectful, so
-// the Content lead must read every line below out loud against a trusted
-// source (a mandir publication or a sanstha website) and correct anything
-// that is off. Lines marked "VERIFY" are the ones to look at hardest.
+// Everything below was written from widely-published, commonly-used sources,
+// but it has NOT been checked by a person. Getting a name, a spelling or a
+// fact wrong is disrespectful, so the Content lead must read every line
+// against a trusted source (a mandir publication or an official sanstha
+// website) and correct anything that is off.
+//   - Lines marked "VERIFY" are the ones to check hardest.
+//   - If you cannot confirm a line, DELETE it. A shorter correct set is much
+//     better than a longer wrong one.
 
 const CARD_SETS = [
   // -------------------------------------------------------------------------
-  // SET 1 - Symbols. No names, so nothing here needs fact-checking.
-  // This is the safe default set: if the other sets are not signed off in
-  // time, the game still works perfectly with this one.
-  // -------------------------------------------------------------------------
-  {
-    id: "symbols",
-    name: "Diyas & Symbols",
-    description: "Match each symbol to its twin. Easiest to pick up - good for younger players.",
-    pairs: [
-      { a: "🪔", b: "🪔" },
-      { a: "🪷", b: "🪷" },
-      { a: "🔔", b: "🔔" },
-      { a: "📿", b: "📿" },
-      { a: "🥥", b: "🥥" },
-      { a: "🌸", b: "🌸" },
-      { a: "🕉️", b: "🕉️" },
-      { a: "🍎", b: "🍎" },
-      { a: "🌿", b: "🌿" },
-      { a: "🎺", b: "🎺" },
-      { a: "🥁", b: "🥁" },
-      { a: "⭐", b: "⭐" },
-      { a: "🌙", b: "🌙" },
-      { a: "☀️", b: "☀️" },
-      { a: "🦚", b: "🦚" },
-      { a: "🐘", b: "🐘" },
-      { a: "🏵️", b: "🏵️" },
-      { a: "🕯️", b: "🕯️" }
-    ]
-  },
-
-  // -------------------------------------------------------------------------
-  // SET 2 - Gurus and sants: a portrait matched to a name.
-  //
-  // >>> MEDIA TEAM: TODO - real portraits go here. <<<
-  // Right now side "a" is the word "portrait:" plus initials, and the game
-  // draws a decorative frame around it (see .card-portrait in style.css).
-  // To use real images instead:
-  //   1. Put the photos in a new folder called  img/gurus/
-  //   2. Change a pair's "a" from  "SM"  to  "img/gurus/shastriji.jpg"
-  //   3. Add  isImage: true  to that pair, like:
-  //        { a: "img/gurus/shastriji.jpg", isImage: true, b: "Shastriji Maharaj" }
-  // Keep the images IN this repo. Do NOT link to a photo on a website -- the
-  // gala wifi may not work, and the cards would come up blank.
-  // Please use respectful, good-quality, officially-published portraits only.
-  //
-  // >>> CONTENT LEAD: check every name and spelling below. <<<
-  // -------------------------------------------------------------------------
-  {
-    id: "gurus",
-    name: "Gurus & Sants",
-    description: "Match each portrait to the name of the guru or sant. Please check all spellings before the gala.",
-    pairs: [
-      // The guru parampara.
-      { a: "BS", b: "Bhagwan Swaminarayan" },
-      { a: "GS", b: "Aksharbrahman Gunatitanand Swami" },
-      { a: "BM", b: "Bhagatji Maharaj" },
-      { a: "SM", b: "Shastriji Maharaj" },
-      { a: "YM", b: "Yogiji Maharaj" },
-      { a: "PSM", b: "Pramukh Swami Maharaj" },
-      { a: "MSM", b: "Mahant Swami Maharaj" },
-
-      // Senior paramhansas of Bhagwan Swaminarayan's time. Several of these
-      // sants wrote the kirtans your teammates are singing at the gala.
-      { a: "GoS", b: "Gopalanand Swami" },
-      { a: "MuS", b: "Muktanand Swami" },
-      { a: "BrS", b: "Brahmanand Swami" },
-      { a: "PrS", b: "Premanand Swami" },
-      { a: "NiS", b: "Nishkulanand Swami" },
-      { a: "DeS", b: "Devanand Swami" },
-      { a: "DaS", b: "Dayanand Swami" },      // VERIFY spelling
-      { a: "BhS", b: "Bhumanand Swami" },     // VERIFY spelling
-      { a: "MaS", b: "Manjukeshanand Swami" },// VERIFY spelling
-      { a: "NtS", b: "Nityanand Swami" },     // VERIFY spelling
-      { a: "ShS", b: "Shukanand Swami" }      // VERIFY spelling
-    ]
-  },
-
-  // -------------------------------------------------------------------------
-  // SET 3 - Murtis matched to the mandir they are enshrined in.
-  //
-  // >>> CONTENT LEAD: THIS IS THE SET THAT NEEDS THE MOST CARE. <<<
-  // Which murti sits in which mandir is a matter of fact, not opinion, and it
-  // is easy to get wrong. Every line below should be confirmed against a
-  // trusted source before the gala. If you cannot confirm a line, DELETE it
-  // rather than leave it in -- a shorter, correct set is better than a longer,
-  // wrong one.
-  //
-  // This set deliberately has only 9 pairs, because 9 is as far as we could go
-  // without guessing. That means it currently only supports the 4x4 grid.
-  //   - Add 1 more confirmed pair  -> the 5x4 grid unlocks.
-  //   - Add 9 more confirmed pairs -> the 6x6 grid unlocks.
-  // The game handles this on its own and tells the player, so it is safe to
-  // leave as-is.
-  //
-  // >>> MEDIA TEAM: TODO - murti photographs can replace the "a" side here
-  // using the same  isImage: true  trick described in the set above. <<<
-  // -------------------------------------------------------------------------
-  {
-    id: "mandirs",
-    name: "Murtis & Mandirs",
-    description: "Match each murti to its mandir. Content lead: every pair here needs confirming.",
-    pairs: [
-      { a: "Nar Narayan Dev", b: "Shri Swaminarayan Mandir, Ahmedabad (Kalupur)" },
-      { a: "Lakshmi Narayan Dev", b: "Shri Swaminarayan Mandir, Vadtal" },
-      { a: "Gopinathji Maharaj", b: "Shri Swaminarayan Mandir, Gadhada" },
-      { a: "Madan Mohan Dev", b: "Shri Swaminarayan Mandir, Dholera" },       // VERIFY
-      { a: "Radha Raman Dev", b: "Shri Swaminarayan Mandir, Junagadh" },      // VERIFY
-      { a: "Radha Krishna Dev", b: "Shri Swaminarayan Mandir, Muli" },        // VERIFY
-      { a: "Kashtabhanjan Dev Hanumanji", b: "Salangpur" },
-      { a: "Akshar Deri", b: "Gondal" },
-      { a: "Neelkanth Varni", b: "Swaminarayan Akshardham, New Delhi" }       // VERIFY
-    ]
-  },
-
-  // -------------------------------------------------------------------------
-  // SET 4 - Satsang words matched to their meanings.
-  // These are everyday, widely-used satsang words. The meanings are written
-  // short and simple on purpose, so they fit on a card and so a guest who has
-  // never been to a mandir can still follow along.
+  // SET 1 - Satsang words matched to their meanings.
+  // Everyday, widely-used satsang words. The meanings are deliberately short
+  // and plain so they fit on a card, and so a guest who has never been to a
+  // mandir can still take part.
   //
   // >>> CONTENT LEAD: check the meanings read well in plain English. <<<
   // -------------------------------------------------------------------------
   {
     id: "terms",
     name: "Satsang Words",
-    description: "Match each word to what it means. A nice one for guests who are new to satsang.",
+    description: "Match each word to what it means. The friendliest set to start with, and a lovely one for guests who are new to satsang.",
     pairs: [
-      { a: "Satsang", b: "Keeping the company of the holy and the true" },
-      { a: "Bhakti", b: "Loving devotion to God" },
-      { a: "Seva", b: "Selfless service" },
-      { a: "Guru", b: "A spiritual teacher and guide" },
-      { a: "Murti", b: "The sacred image of God in a mandir" },
-      { a: "Mandir", b: "A temple; the house of God" },
-      { a: "Darshan", b: "Beholding the sacred murti" },
-      { a: "Aarti", b: "Waving lighted wicks before the murti" },
-      { a: "Prasad", b: "Food offered to God, then shared" },
-      { a: "Kirtan", b: "A devotional song sung in praise of God" },
-      { a: "Katha", b: "A spiritual discourse" },
-      { a: "Dharma", b: "Righteous living and duty" },
-      { a: "Gnan", b: "Spiritual knowledge" },
-      { a: "Vairagya", b: "Detachment from worldly things" },
+      { a: "Satsang",   b: "Keeping the company of the holy and the true" },
+      { a: "Bhakti",    b: "Loving devotion to God" },
+      { a: "Seva",      b: "Selfless service" },
+      { a: "Guru",      b: "A spiritual teacher and guide" },
+      { a: "Murti",     b: "The sacred image of God in a mandir" },
+      { a: "Mandir",    b: "A temple; the house of God" },
+      { a: "Darshan",   b: "Beholding the sacred murti" },
+      { a: "Aarti",     b: "Waving lighted wicks before the murti" },
+      { a: "Prasad",    b: "Food offered to God, then shared" },
+      { a: "Kirtan",    b: "A devotional song sung in praise of God" },
+      { a: "Katha",     b: "A spiritual discourse" },
+      { a: "Dharma",    b: "Righteous living and duty" },
+      { a: "Gnan",      b: "Spiritual knowledge" },
+      { a: "Vairagya",  b: "Detachment from worldly things" },
       { a: "Prarthana", b: "Prayer" },
-      { a: "Atma", b: "The soul" },
+      { a: "Atma",      b: "The soul" },
       { a: "Paramatma", b: "The supreme soul; God" },
-      { a: "Moksha", b: "Freedom from the cycle of birth and death" }
+      { a: "Moksha",    b: "Freedom from the cycle of birth and death" }
+    ]
+  },
+
+  // -------------------------------------------------------------------------
+  // SET 2 - Everyday Gujarati words matched to their English meaning.
+  // Good for the mixed tables at the gala: someone who grew up speaking
+  // Gujarati and someone who did not can play this together and both learn
+  // something.
+  //
+  // >>> CONTENT LEAD: transliteration into English letters varies a lot from
+  // family to family (Phool / Ful, Suraj / Suryа). Pick whichever spellings
+  // your group actually uses and make them consistent across the whole set.
+  // -------------------------------------------------------------------------
+  {
+    id: "gujarati",
+    name: "Gujarati Words",
+    description: "Match each Gujarati word to its English meaning. Great for mixed tables — everyone at the table learns something.",
+    pairs: [
+      { a: "Ghar",    b: "Home" },
+      { a: "Mata",    b: "Mother" },
+      { a: "Pita",    b: "Father" },
+      { a: "Bhai",    b: "Brother" },
+      { a: "Ben",     b: "Sister" },
+      { a: "Mitra",   b: "Friend" },
+      { a: "Paani",   b: "Water" },
+      { a: "Bhojan",  b: "A meal; food" },
+      { a: "Pustak",  b: "Book" },
+      { a: "Divas",   b: "Day" },
+      { a: "Raat",    b: "Night" },
+      { a: "Suraj",   b: "Sun" },
+      { a: "Chandra", b: "Moon" },
+      { a: "Phool",   b: "Flower" },
+      { a: "Vruksh",  b: "Tree" },
+      { a: "Satya",   b: "Truth" },
+      { a: "Prem",    b: "Love" },
+      { a: "Aanand",  b: "Joy; bliss" }
+    ]
+  },
+
+  // -------------------------------------------------------------------------
+  // SET 3 - Festivals and utsavs matched to what they mark.
+  // These are the festivals most likely to be familiar to people at the gala.
+  //
+  // >>> CONTENT LEAD: check each description, and check the dates//meanings
+  // match how your group observes them. Some festivals are marked slightly
+  // differently in different places. <<<
+  // -------------------------------------------------------------------------
+  {
+    id: "festivals",
+    name: "Festivals & Utsavs",
+    description: "Match each festival to what it marks. Expect some friendly arguing at the table over this one.",
+    pairs: [
+      { a: "Diwali",           b: "The festival of lights" },
+      { a: "Annakut",          b: "A mountain of food offered to God" },
+      { a: "Holi",             b: "The festival of colours" },
+      { a: "Janmashtami",      b: "The birth of Bhagwan Krishna" },
+      { a: "Ram Navmi",        b: "The birth of Bhagwan Ram" },
+      { a: "Swaminarayan Jayanti", b: "The birth of Bhagwan Swaminarayan" },  // VERIFY
+      { a: "Guru Purnima",     b: "A day of devotion to the guru" },
+      { a: "Navratri",         b: "Nine nights of devotion" },
+      { a: "Raksha Bandhan",   b: "A sacred thread tied for protection" },
+      { a: "Sharad Purnima",   b: "The autumn full-moon festival" },          // VERIFY
+      { a: "Makar Sankranti",  b: "Marks the sun's turn to the north" },      // VERIFY
+      { a: "Ekadashi",         b: "A day of fasting" },
+      { a: "Chaturmas",        b: "Four especially sacred months" },          // VERIFY
+      { a: "Vasant Panchami",  b: "Marks the beginning of spring" }           // VERIFY
+    ]
+  },
+
+  // -------------------------------------------------------------------------
+  // SET 4 - Scriptures and books matched to what they are.
+  //
+  // >>> CONTENT LEAD: check every description below. These are short summaries
+  // of very large works, so make sure each one is fair as well as correct. <<<
+  // -------------------------------------------------------------------------
+  {
+    id: "scriptures",
+    name: "Scriptures & Books",
+    description: "Match each scripture to what it is. The toughest set for most players — read the cards carefully.",
+    pairs: [
+      { a: "Vachanamrut",     b: "The collected discourses of Bhagwan Swaminarayan" },  // VERIFY
+      { a: "Shikshapatri",    b: "A letter of verses on daily conduct" },               // VERIFY
+      { a: "Swamini Vato",    b: "The spiritual talks of Gunatitanand Swami" },         // VERIFY
+      { a: "Bhaktachintamani", b: "Nishkulanand Swami's account of Bhagwan Swaminarayan's life" }, // VERIFY
+      { a: "Bhagavad Gita",   b: "Bhagwan Krishna's teaching to Arjun" },
+      { a: "Ramayan",         b: "The story of Bhagwan Ram" },
+      { a: "Mahabharat",      b: "The great epic that contains the Bhagavad Gita" },
+      { a: "Upanishads",      b: "Ancient texts on the soul and God" },
+      { a: "Vedas",           b: "The oldest of the Hindu scriptures" },
+      { a: "Puranas",         b: "Ancient collections of stories of God" }
+    ]
+  },
+
+  // -------------------------------------------------------------------------
+  // SET 5 - Gurus and sants matched to what they are known for.
+  //
+  // >>> CONTENT LEAD: READ THIS BEFORE THE GALA. <<<
+  // This is the set that carries the most risk, for two reasons:
+  //   1. These are short summaries of whole lives. Every one should be checked
+  //      by a senior volunteer, not just spell-checked.
+  //   2. The guru parampara below follows the BAPS Swaminarayan Sanstha
+  //      tradition. Other Swaminarayan groups understand the line of gurus
+  //      differently. If your group follows a different tradition, change or
+  //      remove this set rather than leaving it as it is.
+  // If in doubt about any single line, delete that line.
+  //
+  // >>> MEDIA TEAM: you can add real portraits as a separate card set later.
+  // Any pair can show a picture instead of text by putting the file path in
+  // "a" and adding  isImage: true , like:
+  //     { a: "img/gurus/shastriji-maharaj.jpg", isImage: true,
+  //       b: "Shastriji Maharaj" },
+  // Keep the image files INSIDE this repo, in a folder called img/. Do NOT
+  // paste in a link to a photo on a website: the gala wifi may not work and
+  // every card would come up blank. Use respectful, officially published
+  // portraits only, and check with a senior volunteer first. <<<
+  // -------------------------------------------------------------------------
+  {
+    id: "gurus",
+    name: "Gurus & Sants",
+    description: "Match each guru or sant to what they are known for. Content lead: every line in this set still needs signing off.",
+    pairs: [
+      { a: "Bhagwan Swaminarayan",  b: "Born Ghanshyam; travelled India as the young yogi Nilkanth Varni" },   // VERIFY
+      { a: "Gunatitanand Swami",    b: "Served many years as mahant of the Junagadh mandir" },                 // VERIFY
+      { a: "Bhagatji Maharaj",      b: "A tailor by trade from Mahuva who became a great devotee" },           // VERIFY
+      { a: "Shastriji Maharaj",     b: "Built the first BAPS mandirs, beginning at Bochasan" },                // VERIFY
+      { a: "Yogiji Maharaj",        b: "Began the children's and youth satsang activities" },                  // VERIFY
+      { a: "Pramukh Swami Maharaj", b: "Inspired Swaminarayan Akshardham and mandirs worldwide" },             // VERIFY
+      { a: "Mahant Swami Maharaj",  b: "The present guru of BAPS" },                                           // VERIFY
+      { a: "Gopalanand Swami",      b: "The senior sant appointed to guide the Satsang" },                     // VERIFY
+      { a: "Muktanand Swami",       b: "Known as the 'mother of the Satsang'" },                                // VERIFY
+      { a: "Brahmanand Swami",      b: "Poet-sant who also oversaw the building of mandirs" },                 // VERIFY
+      { a: "Premanand Swami",       b: "Poet-sant renowned for his singing" },                                 // VERIFY
+      { a: "Nishkulanand Swami",    b: "Poet-sant and carpenter who wrote the Bhaktachintamani" }              // VERIFY
     ]
   }
 ];
+
 
 // ===========================================================================
 // PART 2 - THE DIFFICULTY LEVELS
 // ===========================================================================
 //
-// columns x rows must always come to an EVEN number of cards, because every
-// card needs a partner. pairs is simply half the cards.
+// Each level is a little rule book, not just a grid size:
+//   columns / rows  the shape of the board (must give an EVEN card count)
+//   pairs           half the cards
+//   peekMs          how long a wrong pair stays visible before flipping back.
+//                   Less time = you have to memorise faster.
+//   timeLimit       countdown in seconds. 0 means no time limit at all.
+//   shuffleEvery    after this many wrong guesses, the unmatched cards swap
+//                   places. 0 means never. This is the Expert twist.
+//   peeks           how many times the player may reveal the whole board.
+//                   Each peek costs points, so it is a real decision.
 
 const DIFFICULTIES = [
-  { id: "easy",   name: "Easy (4 x 4)",   columns: 4, rows: 4, pairs: 8 },
-  { id: "medium", name: "Medium (5 x 4)", columns: 5, rows: 4, pairs: 10 },
-  { id: "hard",   name: "Hard (6 x 6)",   columns: 6, rows: 6, pairs: 18 }
+  { id: "easy",   name: "Easy",   label: "Easy · 4 × 4",
+    columns: 4, rows: 4, pairs: 8,  peekMs: 1200, timeLimit: 0,   shuffleEvery: 0, peeks: 2 },
+
+  { id: "medium", name: "Medium", label: "Medium · 5 × 4",
+    columns: 5, rows: 4, pairs: 10, peekMs: 950,  timeLimit: 150, shuffleEvery: 0, peeks: 1 },
+
+  { id: "hard",   name: "Hard",   label: "Hard · 6 × 6",
+    columns: 6, rows: 6, pairs: 18, peekMs: 700,  timeLimit: 300, shuffleEvery: 0, peeks: 1 },
+
+  { id: "expert", name: "Expert", label: "Expert · 6 × 6",
+    columns: 6, rows: 6, pairs: 18, peekMs: 500,  timeLimit: 240, shuffleEvery: 3, peeks: 0 }
 ];
 
+// --- How points work -------------------------------------------------------
+// Kept together here so the rules are easy to find and easy to tune.
+const POINTS_PER_MATCH = 10;   // every correct pair
+const STREAK_BONUS = 5;        // extra, per match in an unbroken run
+const MISMATCH_PENALTY = 2;    // taken off for a wrong guess
+const PEEK_COST = 15;          // taken off for revealing the board
+
+// How long the start screen sits untouched before the demo cards start
+// flipping, to attract people to the table.
+const ATTRACT_DELAY = 30000;
+
+
 // ===========================================================================
-// PART 3 - WHAT THE GAME REMEMBERS WHILE IT RUNS
+// PART 3 - WHAT THE GAME REMEMBERS WHILE IT IS RUNNING
 // ===========================================================================
 
-let firstCard = null;    // the first card of the current turn (or null)
-let secondCard = null;   // the second card of the current turn (or null)
-let lockBoard = false;   // true while we are waiting to hide a wrong guess
-let pairsFound = 0;      // how many pairs have been matched so far
-let pairsInGame = 0;     // how many pairs this game has in total
-let moves = 0;           // one move = one complete turn (two cards flipped)
-let seconds = 0;         // how long this game has been running
-let timerId = null;      // the id of the running timer, so we can stop it
-let currentCardSet = CARD_SETS[0];  // the card set being played right now
+let firstCard = null;      // the first card of the current turn (or null)
+let secondCard = null;     // the second card of the current turn (or null)
+let lockBoard = false;     // true while the board must not accept clicks
+let pairsFound = 0;        // pairs matched so far
+let pairsInGame = 0;       // pairs in this game in total
+let moves = 0;             // one move = one turn (two cards flipped)
+let seconds = 0;           // seconds since the first flip
+let score = 0;             // running points total
+let streak = 0;            // how many matches in a row, right now
+let bestStreak = 0;        // the longest run this game
+let mismatches = 0;        // wrong guesses this game (drives the Expert shuffle)
+let peeksLeft = 0;         // peeks the player has not used yet
+let timerId = null;        // id of the running clock, so we can stop it
+let idleTimerId = null;    // id of the attract-mode countdown
+let isMuted = false;       // is the sound switched off?
+let gameIsOver = false;    // stops anything happening after the result screen
 
-// Grab the parts of the page we need to talk to.
+let currentCardSet = CARD_SETS[0];        // the set being played
+let currentDifficulty = DIFFICULTIES[0];  // the level actually being played
+let wantedDifficulty = DIFFICULTIES[0];   // the level the player asked for
+
+
+// ===========================================================================
+// PART 4 - THE BITS OF THE PAGE WE TALK TO
+// ===========================================================================
+
+const startScreen = document.getElementById("start-screen");
+const gameScreen = document.getElementById("game-screen");
 const board = document.getElementById("board");
+const difficultyOptions = document.getElementById("difficulty-options");
+const difficultyRules = document.getElementById("difficulty-rules");
+const cardSetOptions = document.getElementById("cardset-options");
+const setDescription = document.getElementById("set-description");
+const gameSetName = document.getElementById("game-set-name");
+
 const statPairs = document.getElementById("stat-pairs");
+const statScore = document.getElementById("stat-score");
 const statMoves = document.getElementById("stat-moves");
 const statTime = document.getElementById("stat-time");
-const winScreen = document.getElementById("win-screen");
-const winSummary = document.getElementById("win-summary");
+const timeLabel = document.getElementById("time-label");
+const streakNote = document.getElementById("streak-note");
+const peekButton = document.getElementById("peek-button");
+
+const startButton = document.getElementById("start-button");
+const newGameButton = document.getElementById("new-game-button");
+const settingsButton = document.getElementById("settings-button");
+const muteToggle = document.getElementById("mute-toggle");
+
+const resultScreen = document.getElementById("result-screen");
+const resultTitle = document.getElementById("result-title");
+const resultSub = document.getElementById("result-sub");
+const resultPoints = document.getElementById("result-points");
+const resultPairs = document.getElementById("result-pairs");
+const resultTime = document.getElementById("result-time");
+const resultMoves = document.getElementById("result-moves");
+const resultStreak = document.getElementById("result-streak");
+const resultRecord = document.getElementById("result-record");
 const playAgainButton = document.getElementById("play-again");
-const newGameButton = document.getElementById("new-game");
-const difficultySelect = document.getElementById("difficulty-select");
-const cardSetSelect = document.getElementById("cardset-select");
-const setDescription = document.getElementById("set-description");
+const resultSettingsButton = document.getElementById("result-settings");
+const confettiBox = document.getElementById("confetti");
+
+const scoresBody = document.getElementById("scores-body");
+const leaderboardSet = document.getElementById("leaderboard-set");
+const clearScoresButton = document.getElementById("clear-scores");
+
+const attractStrip = document.getElementById("attract-strip");
+const announcer = document.getElementById("announcer");
+
 
 // ===========================================================================
-// PART 4 - SMALL HELPERS
+// PART 5 - SMALL HELPERS
 // ===========================================================================
 
 // Put the items of a list into a random order.
 // This is the Fisher-Yates shuffle: walk backwards through the list and swap
-// each item with a randomly chosen item at or before it.
+// each item with a randomly chosen item at or before it. Doing it this way
+// (rather than sort() with a random answer) gives a genuinely fair shuffle.
 function shuffle(list) {
   for (let i = list.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -235,7 +350,7 @@ function shuffle(list) {
   return list;
 }
 
-// Find an item in a list by its id. Returns the first one that matches.
+// Find an item in a list by its id.
 function findById(list, id) {
   return list.find(function (item) {
     return item.id === id;
@@ -244,184 +359,539 @@ function findById(list, id) {
 
 // Turn a number of seconds into text like "2:05".
 function formatTime(totalSeconds) {
-  const minutes = Math.floor(totalSeconds / 60);
-  const remainder = totalSeconds % 60;
+  const safeSeconds = Math.max(0, totalSeconds);
+  const minutes = Math.floor(safeSeconds / 60);
+  const remainder = safeSeconds % 60;
 
-  // padStart adds a leading "0" so we get "2:05" instead of "2:5".
+  // padStart adds a leading zero, so we get "2:05" and not "2:5".
   return minutes + ":" + String(remainder).padStart(2, "0");
 }
 
-// ===========================================================================
-// PART 5 - FILLING IN THE DROPDOWNS
-// ===========================================================================
+// Say something out loud for screen reader users, without stealing the focus.
+function announce(message) {
+  announcer.textContent = message;
+}
 
-function fillDropdowns() {
-  DIFFICULTIES.forEach(function (difficulty) {
-    const option = document.createElement("option");
-    option.value = difficulty.id;
-    option.textContent = difficulty.name;
-    difficultySelect.appendChild(option);
-  });
+// Write the chosen difficulty's rules out as one readable sentence, so the
+// player knows what they are letting themselves in for.
+function describeDifficulty(difficulty) {
+  const parts = [];
+  parts.push(difficulty.columns + " × " + difficulty.rows + " grid");
+  parts.push((difficulty.peekMs / 1000) + "s to memorise a wrong guess");
 
-  CARD_SETS.forEach(function (cardSet) {
-    const option = document.createElement("option");
-    option.value = cardSet.id;
-    option.textContent = cardSet.name;
-    cardSetSelect.appendChild(option);
+  parts.push(difficulty.timeLimit > 0
+    ? formatTime(difficulty.timeLimit) + " on the clock"
+    : "no time limit");
+
+  if (difficulty.shuffleEvery > 0) {
+    parts.push("cards move every " + difficulty.shuffleEvery + " wrong guesses");
+  }
+
+  parts.push(difficulty.peeks > 0
+    ? difficulty.peeks + (difficulty.peeks === 1 ? " peek" : " peeks")
+    : "no peeks");
+
+  return parts.join(" · ");
+}
+
+
+// ===========================================================================
+// PART 6 - SOUND (made by the browser, so there are no sound files to load)
+// ===========================================================================
+//
+// The Web Audio API lets us build simple beeps out of nothing. Browsers only
+// allow it once the person has interacted with the page, which is why we set
+// it up on the first tap rather than when the page loads.
+
+let audioContext = null;
+
+function ensureAudio() {
+  try {
+    if (audioContext === null) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;      // very old browser: just stay silent
+      audioContext = new AudioContextClass();
+    }
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+  } catch (error) {
+    audioContext = null;                   // sound is nice to have, never vital
+  }
+}
+
+// Play one short note.
+//   frequency - pitch in hertz (bigger number = higher note)
+//   delay     - seconds to wait before it starts
+//   duration  - seconds the note lasts
+//   type      - wave shape: "sine", "triangle", "square", "sawtooth"
+//   volume    - 0 (silent) to 1 (full)
+function playTone(frequency, delay, duration, type, volume) {
+  if (isMuted || audioContext === null) return;
+
+  const startAt = audioContext.currentTime + delay;
+
+  const oscillator = audioContext.createOscillator();
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, startAt);
+
+  // The gain node is the volume knob. Fading in and out stops the click you
+  // would otherwise hear at each end of the note.
+  const gain = audioContext.createGain();
+  gain.gain.setValueAtTime(0.0001, startAt);
+  gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(startAt);
+  oscillator.stop(startAt + duration + 0.03);
+}
+
+function playFlipSound() { playTone(520, 0, 0.09, "triangle", 0.12); }
+
+function playMatchSound(currentStreak) {
+  // The longer the run, the higher the little fanfare. A nice reward.
+  const lift = Math.min(currentStreak - 1, 5) * 40;
+  playTone(660 + lift, 0,    0.14, "sine", 0.16);
+  playTone(880 + lift, 0.11, 0.22, "sine", 0.16);
+}
+
+function playMismatchSound() {
+  playTone(200, 0,    0.13, "sawtooth", 0.08);
+  playTone(150, 0.10, 0.18, "sawtooth", 0.08);
+}
+
+function playPeekSound() {
+  playTone(880, 0, 0.10, "sine", 0.10);
+  playTone(660, 0.08, 0.14, "sine", 0.10);
+}
+
+function playWinSound() {
+  // A little rising phrase: sa - ga - pa - upper sa.
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach(function (frequency, index) {
+    playTone(frequency, index * 0.14, 0.34, "sine", 0.17);
   });
 }
 
+function playLoseSound() {
+  const notes = [392, 349.23, 293.66];
+  notes.forEach(function (frequency, index) {
+    playTone(frequency, index * 0.18, 0.4, "triangle", 0.14);
+  });
+}
+
+
 // ===========================================================================
-// PART 6 - BUILDING THE DECK AND THE BOARD
+// PART 7 - BEST SCORES, SAVED IN THIS BROWSER
+// ===========================================================================
+//
+// localStorage is a small box of text the browser keeps for this page, even
+// after it is closed. It is per-device, so the tablet on table 4 keeps its own
+// scores. Everything is wrapped in try/catch because some browsers block
+// storage in private mode, and a blocked save must never break the game.
+
+const SCORES_KEY = "memoryMatch.bestScores.v2";
+const MUTE_KEY = "memoryMatch.muted.v1";
+
+function loadScores() {
+  try {
+    return JSON.parse(localStorage.getItem(SCORES_KEY)) || {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveScores(scores) {
+  try {
+    localStorage.setItem(SCORES_KEY, JSON.stringify(scores));
+  } catch (error) {
+    // Storage is full or blocked. Nothing to do - the game plays on.
+  }
+}
+
+// One record per card set + difficulty, e.g. "gurus|hard".
+function scoreKey(cardSetId, difficultyId) {
+  return cardSetId + "|" + difficultyId;
+}
+
+// Save this game if it beat the old record. Returns which records were broken,
+// so the result screen can celebrate them.
+function recordScore(cardSetId, difficultyId, points, timeSeconds, moveCount) {
+  const result = { newBestScore: false, newBestTime: false, newBestMoves: false };
+
+  // Only record the real difficulties, not the odd small fallback grid.
+  if (!findById(DIFFICULTIES, difficultyId)) return result;
+
+  const scores = loadScores();
+  const key = scoreKey(cardSetId, difficultyId);
+  const best = scores[key] || {};
+
+  if (best.points === undefined || points > best.points) {
+    best.points = points;
+    result.newBestScore = true;
+  }
+  if (best.timeSeconds === undefined || timeSeconds < best.timeSeconds) {
+    best.timeSeconds = timeSeconds;
+    result.newBestTime = true;
+  }
+  if (best.moves === undefined || moveCount < best.moves) {
+    best.moves = moveCount;
+    result.newBestMoves = true;
+  }
+
+  scores[key] = best;
+  saveScores(scores);
+  return result;
+}
+
+// Draw the little leaderboard table for whichever card set is selected.
+function renderLeaderboard() {
+  const scores = loadScores();
+  leaderboardSet.textContent = currentCardSet.name;
+  scoresBody.innerHTML = "";
+
+  DIFFICULTIES.forEach(function (difficulty) {
+    const best = scores[scoreKey(currentCardSet.id, difficulty.id)] || {};
+    const row = document.createElement("tr");
+
+    // A dash means "nobody has finished this one yet".
+    const cells = [
+      difficulty.name,
+      best.points === undefined ? "—" : best.points,
+      best.timeSeconds === undefined ? "—" : formatTime(best.timeSeconds),
+      best.moves === undefined ? "—" : best.moves
+    ];
+
+    cells.forEach(function (value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    scoresBody.appendChild(row);
+  });
+}
+
+
+// ===========================================================================
+// PART 8 - BUILDING THE DECK AND THE BOARD
 // ===========================================================================
 
-// Work out how many pairs we can actually play.
-// If the chosen card set is smaller than the chosen grid, we quietly drop down
+// Work out which grid we can actually play.
+// If the chosen card set has fewer pairs than the chosen grid needs, we drop
 // to the biggest grid that DOES fit, rather than showing broken cards.
 function chooseGrid(cardSet, difficulty) {
   if (cardSet.pairs.length >= difficulty.pairs) {
     return { difficulty: difficulty, note: "" };
   }
 
-  // Walk the difficulties from biggest to smallest and take the first that fits.
+  // Walk the levels from biggest to smallest and take the first one that fits.
   const fitting = DIFFICULTIES.slice().reverse().find(function (option) {
     return cardSet.pairs.length >= option.pairs;
   });
 
-  // If even the smallest grid is too big, just play with whatever we have.
   if (!fitting) {
+    // Even the smallest grid is too big. Play with whatever pairs exist, and
+    // borrow the chosen level's rules so the game still feels right.
+    const custom = Object.assign({}, difficulty, {
+      id: "custom",
+      name: "Small",
+      columns: 4,
+      rows: Math.ceil((cardSet.pairs.length * 2) / 4),
+      pairs: cardSet.pairs.length
+    });
+
     return {
-      difficulty: { columns: 4, rows: 2, pairs: cardSet.pairs.length },
-      note: "“" + cardSet.name + "” only has " + cardSet.pairs.length +
-            " pairs, so this round is smaller than usual."
+      difficulty: custom,
+      note: "“" + cardSet.name + "” has only " + cardSet.pairs.length +
+            " pairs, so this round uses a smaller board."
     };
   }
 
+  // Keep the rules of the level the player asked for (the fast flip-back, the
+  // countdown, the Expert shuffle) but use the grid that fits.
+  const adjusted = Object.assign({}, difficulty, {
+    columns: fitting.columns,
+    rows: fitting.rows,
+    pairs: fitting.pairs
+  });
+
   return {
-    difficulty: fitting,
-    note: "“" + cardSet.name + "” only has " + cardSet.pairs.length +
-          " pairs, so we are playing " + fitting.name + " instead."
+    difficulty: adjusted,
+    note: "“" + cardSet.name + "” has only " + cardSet.pairs.length +
+          " pairs, so this round is played on the " + fitting.columns + " × " +
+          fitting.rows + " board."
   };
 }
 
 // Turn a card set into a shuffled list of individual cards.
 function buildDeck(cardSet, pairCount) {
-  // Shuffle the pairs first, then take as many as this grid needs. That means
-  // a big card set gives you different content every game, not just a
-  // different layout.
+  // Shuffle the pairs FIRST, then take as many as this grid needs. That means
+  // a big card set gives different content every game, not just a different
+  // layout. (slice() copies the list so we never scramble the original.)
   const chosenPairs = shuffle(cardSet.pairs.slice()).slice(0, pairCount);
 
   const cards = [];
   chosenPairs.forEach(function (pair, index) {
     // Both cards of a pair share the same pairId. That is what "a match" means.
-    cards.push({ pairId: index, label: pair.a, isImage: pair.isImage === true, side: "a" });
-    cards.push({ pairId: index, label: pair.b, isImage: false, side: "b" });
+    cards.push({ pairId: index, label: pair.a, isImage: pair.isImage === true });
+    cards.push({ pairId: index, label: pair.b, isImage: false });
   });
 
+  // Then shuffle the individual cards, so partners are never side by side.
   return shuffle(cards);
 }
 
+// Build one card. Each card is a real <button>, which is what makes Tab, Enter
+// and Space work without us writing a single line of keyboard code.
+function createCardElement(cardData, position, total) {
+  const card = document.createElement("button");
+  card.className = "card";
+  card.type = "button";
+  card.dataset.pairId = cardData.pairId;
+  card.dataset.position = position;
+  card.dataset.total = total;
+  card.dataset.faceName = cardData.isImage ? "picture card" : cardData.label;
+
+  const inner = document.createElement("span");
+  inner.className = "card-inner";
+
+  // The back is the lotus pattern, drawn entirely in style.css.
+  const back = document.createElement("span");
+  back.className = "card-back";
+
+  // The front is the thing the player has to read and remember.
+  const front = document.createElement("span");
+  front.className = "card-front";
+
+  if (cardData.isImage) {
+    // This branch runs if the Media team adds a picture-based card set.
+    const image = document.createElement("img");
+    image.src = cardData.label;
+    image.alt = "";
+    front.appendChild(image);
+  } else {
+    // One-word prompts get the bigger serif treatment; sentence-length answers
+    // stay smaller so they fit. Anything long comes down a size again so it
+    // does not have to break across lines.
+    if (!cardData.label.includes(" ")) front.classList.add("is-word");
+    if (cardData.label.length >= 8) front.classList.add("is-long");
+    front.textContent = cardData.label;
+  }
+
+  inner.appendChild(back);
+  inner.appendChild(front);
+  card.appendChild(inner);
+
+  updateCardLabel(card, "down");
+
+  card.addEventListener("click", function () {
+    flipCard(card);
+  });
+
+  return card;
+}
+
+// Keep the spoken description of a card in step with what it looks like.
+function updateCardLabel(card, state) {
+  const position = card.dataset.position;
+  const total = card.dataset.total;
+  const face = card.dataset.faceName;
+
+  if (state === "down") {
+    card.setAttribute("aria-label", "Card " + position + " of " + total + ", face down");
+  } else if (state === "up") {
+    card.setAttribute("aria-label", "Card " + position + " of " + total + ", showing " + face);
+  } else {
+    card.setAttribute("aria-label", "Card " + position + " of " + total + ", matched, " + face);
+  }
+}
+
 function buildBoard(cards, columns) {
-  // Empty the board first, so a new game doesn't stack a second grid on top.
+  // Empty the board first, so a new game does not stack a second grid on top.
   board.innerHTML = "";
 
   // Tell the CSS how many columns to draw.
   board.style.setProperty("--columns", columns);
 
-  cards.forEach(function (cardData) {
-    const card = document.createElement("button");
-    card.className = "card";
-
-    // Remember which pair this card belongs to.
-    card.dataset.pairId = cardData.pairId;
-
-    // The text (or picture) that shows when the card is face up.
-    const face = document.createElement("span");
-    face.className = "card-face";
-
-    if (cardData.isImage) {
-      // MEDIA TEAM: this is the branch that runs once you add real photos.
-      const image = document.createElement("img");
-      image.src = cardData.label;
-      image.alt = "";
-      face.appendChild(image);
-    } else if (cardData.side === "a" && currentCardSet.id === "gurus") {
-      // Placeholder portrait: initials inside a decorative frame.
-      face.className = "card-face card-portrait";
-      face.textContent = cardData.label;
-    } else {
-      face.textContent = cardData.label;
-    }
-
-    card.appendChild(face);
-
-    card.addEventListener("click", function () {
-      flipCard(card);
-    });
-
-    board.appendChild(card);
+  cards.forEach(function (cardData, index) {
+    board.appendChild(createCardElement(cardData, index + 1, cards.length));
   });
 }
 
+
 // ===========================================================================
-// PART 7 - FLIPPING CARDS AND CHECKING FOR MATCHES
+// PART 9 - THE EXPERT TWIST: MOVING THE CARDS MID-GAME
+// ===========================================================================
+//
+// Matched pairs stay where they are. Everything still in play gets dealt into
+// the remaining slots in a new order, so a mental map of the board goes stale.
+
+function reshuffleBoard() {
+  const allCards = Array.from(board.children);
+
+  // Which slots are still in play, and which cards are sitting in them.
+  const openSlots = [];
+  const cardsInPlay = [];
+
+  allCards.forEach(function (card, index) {
+    if (!card.classList.contains("is-matched")) {
+      openSlots.push(index);
+      cardsInPlay.push(card);
+    }
+  });
+
+  // Nothing worth moving.
+  if (cardsInPlay.length < 4) return;
+
+  shuffle(cardsInPlay);
+
+  // Put the shuffled cards back into the open slots, leaving matched pairs
+  // exactly where they were.
+  const newOrder = allCards.slice();
+  openSlots.forEach(function (slot, i) {
+    newOrder[slot] = cardsInPlay[i];
+  });
+
+  // appendChild on an element already in the page MOVES it, so appending each
+  // card in the new order is all it takes to redraw the board.
+  newOrder.forEach(function (card, index) {
+    board.appendChild(card);
+    card.dataset.position = index + 1;
+    updateCardLabel(card, card.classList.contains("is-matched") ? "matched" : "down");
+
+    if (!card.classList.contains("is-matched")) {
+      card.classList.add("is-reshuffling");
+      setTimeout(function () {
+        card.classList.remove("is-reshuffling");
+      }, 600);
+    }
+  });
+
+  streakNote.textContent = "The cards moved!";
+  announce("The unmatched cards have moved to new places.");
+  playPeekSound();
+}
+
+
+// ===========================================================================
+// PART 10 - FLIPPING CARDS AND CHECKING FOR MATCHES
+//           (this is the heart of the game)
 // ===========================================================================
 
 function flipCard(card) {
   // Ignore clicks we should not act on.
-  if (lockBoard) return;                              // showing a wrong guess
+  if (gameIsOver) return;
+  if (lockBoard) return;                              // a wrong guess is showing
   if (card === firstCard) return;                     // same card clicked twice
   if (card.classList.contains("is-matched")) return;  // already solved
 
-  // The clock starts on the very first flip, not when the page loads.
+  // Get the sound system going on the very first tap.
+  ensureAudio();
+
+  // The clock starts on the first flip, not when the page loads.
   startTimer();
 
   card.classList.add("is-face-up");
+  updateCardLabel(card, "up");
+  playFlipSound();
 
-  // First card of the turn: just remember it and wait for the second.
+  // First card of the turn: remember it and wait for the second.
   if (firstCard === null) {
     firstCard = card;
     return;
   }
 
-  // Second card of the turn: that counts as a move, so compare them.
+  // Second card of the turn: that is one move, so compare them.
   secondCard = card;
   moves = moves + 1;
   checkForMatch();
 }
 
 function checkForMatch() {
+  // Two cards match when they came from the same pair in the card set.
   const isMatch = firstCard.dataset.pairId === secondCard.dataset.pairId;
 
+  // Hold on to both cards, because endTurn() empties the variables.
+  const cardA = firstCard;
+  const cardB = secondCard;
+  endTurn();
+
   if (isMatch) {
-    // Leave both cards showing and mark them as solved.
-    firstCard.classList.add("is-matched");
-    secondCard.classList.add("is-matched");
-
-    pairsFound = pairsFound + 1;
-    endTurn();
-    updateStats();
-
-    // Was that the last pair?
-    if (pairsFound === pairsInGame) {
-      winGame();
-    }
+    handleMatch(cardA, cardB);
   } else {
-    // Not a match: let the player see them, then turn both back over.
-    lockBoard = true;
-
-    // Hold on to the two cards, because endTurn() clears the variables.
-    const cardA = firstCard;
-    const cardB = secondCard;
-    endTurn();
-    updateStats();
-
-    setTimeout(function () {
-      cardA.classList.remove("is-face-up");
-      cardB.classList.remove("is-face-up");
-      lockBoard = false;
-    }, 900);
+    handleMismatch(cardA, cardB);
   }
+
+  updateStats();
+}
+
+function handleMatch(cardA, cardB) {
+  [cardA, cardB].forEach(function (card) {
+    card.classList.add("is-matched");
+    card.classList.remove("is-face-up");   // is-matched keeps it turned over
+    updateCardLabel(card, "matched");
+    card.disabled = true;                  // solved cards leave the Tab order
+  });
+
+  pairsFound = pairsFound + 1;
+  streak = streak + 1;
+  if (streak > bestStreak) bestStreak = streak;
+
+  // The first match of a run is worth the base points; each further match in
+  // the same run adds a bonus on top.
+  const bonus = (streak - 1) * STREAK_BONUS;
+  score = score + POINTS_PER_MATCH + bonus;
+
+  playMatchSound(streak);
+
+  streakNote.textContent = streak >= 2
+    ? streak + " in a row!  +" + (POINTS_PER_MATCH + bonus)
+    : "+" + POINTS_PER_MATCH;
+
+  announce("Match. " + pairsFound + " of " + pairsInGame + " pairs found.");
+
+  // Disabling a button throws the keyboard focus back to the top of the page,
+  // which is jarring, so hand it to the next card still in play.
+  moveFocusToNextPlayableCard(cardB);
+
+  // Was that the last pair?
+  if (pairsFound === pairsInGame) {
+    endGame(true);
+  }
+}
+
+function handleMismatch(cardA, cardB) {
+  lockBoard = true;
+  mismatches = mismatches + 1;
+  streak = 0;
+  score = Math.max(0, score - MISMATCH_PENALTY);
+
+  cardA.classList.add("is-wrong");
+  cardB.classList.add("is-wrong");
+  playMismatchSound();
+
+  streakNote.textContent = "−" + MISMATCH_PENALTY;
+  announce("Not a match.");
+
+  // On Expert, every few wrong guesses the board rearranges itself.
+  const shouldReshuffle = currentDifficulty.shuffleEvery > 0 &&
+                          mismatches % currentDifficulty.shuffleEvery === 0;
+
+  setTimeout(function () {
+    [cardA, cardB].forEach(function (card) {
+      card.classList.remove("is-face-up", "is-wrong");
+      updateCardLabel(card, "down");
+    });
+
+    if (shouldReshuffle && !gameIsOver) reshuffleBoard();
+
+    lockBoard = false;
+    updateStats();
+  }, currentDifficulty.peekMs);
 }
 
 // Clear the two "current turn" slots so the next turn starts fresh.
@@ -430,16 +900,88 @@ function endTurn() {
   secondCard = null;
 }
 
+function moveFocusToNextPlayableCard(fromCard) {
+  // Only bother if the keyboard focus was actually on the card we just
+  // disabled - a mouse or touch player will neither notice nor care.
+  if (document.activeElement !== document.body && document.activeElement !== fromCard) return;
+
+  const playable = board.querySelector(".card:not([disabled])");
+  if (playable) playable.focus();
+}
+
+
 // ===========================================================================
-// PART 8 - THE TIMER AND THE SCOREBOARD
+// PART 11 - THE PEEK
+// ===========================================================================
+//
+// Reveals the whole board for a moment. It costs points and there are only so
+// many, so using one is a real decision rather than a free hint.
+
+function usePeek() {
+  if (gameIsOver || lockBoard || peeksLeft <= 0) return;
+
+  ensureAudio();
+  startTimer();
+
+  peeksLeft = peeksLeft - 1;
+  score = Math.max(0, score - PEEK_COST);
+  lockBoard = true;
+
+  const revealed = Array.from(board.querySelectorAll(".card:not(.is-matched)"));
+  revealed.forEach(function (card) {
+    card.classList.add("is-face-up");
+    updateCardLabel(card, "up");
+  });
+
+  playPeekSound();
+  streakNote.textContent = "Peek  −" + PEEK_COST;
+  announce("Board revealed for a moment.");
+
+  setTimeout(function () {
+    revealed.forEach(function (card) {
+      // The card the player had already turned over stays turned over.
+      if (card === firstCard) return;
+      card.classList.remove("is-face-up");
+      updateCardLabel(card, "down");
+    });
+    lockBoard = false;
+  }, currentDifficulty.peekMs);
+
+  updatePeekButton();
+  updateStats();
+}
+
+function updatePeekButton() {
+  if (currentDifficulty.peeks === 0) {
+    peekButton.hidden = true;
+    return;
+  }
+
+  peekButton.hidden = false;
+  peekButton.disabled = peeksLeft === 0;
+  peekButton.textContent = peeksLeft > 0
+    ? "👁 Peek (" + peeksLeft + " left, −" + PEEK_COST + " pts)"
+    : "👁 No peeks left";
+}
+
+
+// ===========================================================================
+// PART 12 - THE CLOCK AND THE SCOREBOARD
 // ===========================================================================
 
 function startTimer() {
-  // If a timer is already running, leave it alone.
-  if (timerId !== null) return;
+  if (timerId !== null || gameIsOver) return;   // already running: leave it be
 
   timerId = setInterval(function () {
     seconds = seconds + 1;
+
+    // On a timed level, running out of clock ends the game.
+    if (currentDifficulty.timeLimit > 0 && seconds >= currentDifficulty.timeLimit) {
+      updateStats();
+      endGame(false);
+      return;
+    }
+
     updateStats();
   }, 1000);
 }
@@ -449,62 +991,369 @@ function stopTimer() {
   timerId = null;
 }
 
+// On a timed level we show the time LEFT, counting down. Otherwise we show the
+// time taken, counting up.
+function timeRemaining() {
+  return Math.max(0, currentDifficulty.timeLimit - seconds);
+}
+
 function updateStats() {
   statPairs.textContent = pairsFound + " / " + pairsInGame;
+  statScore.textContent = score;
   statMoves.textContent = moves;
-  statTime.textContent = formatTime(seconds);
+
+  const timed = currentDifficulty.timeLimit > 0;
+  timeLabel.textContent = timed ? "Time left" : "Time";
+  statTime.textContent = formatTime(timed ? timeRemaining() : seconds);
+
+  // Turn the clock red for the last 20 seconds.
+  statTime.parentElement.classList.toggle("is-urgent", timed && timeRemaining() <= 20);
 }
 
+
 // ===========================================================================
-// PART 9 - WINNING
+// PART 13 - ENDING THE GAME, AND THE CONFETTI
 // ===========================================================================
 
-function winGame() {
+function endGame(didWin) {
+  if (gameIsOver) return;
+  gameIsOver = true;
+  lockBoard = true;
   stopTimer();
-  winSummary.textContent =
-    "You found all " + pairsInGame + " pairs in " + moves +
-    " moves and " + formatTime(seconds) + ".";
-  winScreen.classList.remove("hidden");
+
+  // Finishing quickly is worth extra. On a timed level every second still on
+  // the clock counts double; otherwise there is a bonus for a brisk game.
+  let timeBonus = 0;
+  if (didWin) {
+    timeBonus = currentDifficulty.timeLimit > 0
+      ? timeRemaining() * 2
+      : Math.max(0, pairsInGame * 10 - seconds);
+    score = score + timeBonus;
+  }
+
+  resultPoints.textContent = score;
+  resultPairs.textContent = pairsFound + " / " + pairsInGame;
+  resultTime.textContent = formatTime(seconds);
+  resultMoves.textContent = moves;
+  resultStreak.textContent = bestStreak;
+
+  if (didWin) {
+    resultTitle.textContent = "Jay Swaminarayan!";
+    resultSub.textContent = timeBonus > 0
+      ? "Every pair found — including a " + timeBonus + " point speed bonus."
+      : "You found every pair.";
+
+    const records = recordScore(currentCardSet.id, currentDifficulty.id,
+                                score, seconds, moves);
+    const badges = [];
+    if (records.newBestScore) badges.push("New high score!");
+    if (records.newBestTime) badges.push("New fastest time!");
+    if (records.newBestMoves) badges.push("New fewest moves!");
+    resultRecord.textContent = badges.join("   ");
+
+    playWinSound();
+    makeConfetti();
+    announce("You found every pair. " + score + " points.");
+  } else {
+    resultTitle.textContent = "Time's up";
+    resultSub.textContent = "You found " + pairsFound + " of " +
+                            pairsInGame + " pairs. Have another go.";
+    resultRecord.textContent = "";
+
+    playLoseSound();
+    announce("Time is up. You found " + pairsFound + " of " + pairsInGame + " pairs.");
+  }
+
+  renderLeaderboard();
+  resultScreen.hidden = false;
+  document.body.classList.add("is-dialog-open");
+  window.scrollTo(0, 0);
+
+  // Send the keyboard straight to the Play Again button.
+  playAgainButton.focus();
 }
 
+const CONFETTI_COLOURS = ["#f0912b", "#d9ab53", "#f4dda1", "#8c2f1f", "#3f8f5f"];
+
+function makeConfetti() {
+  confettiBox.innerHTML = "";
+
+  // Skip the whole thing if the player has asked their device for less motion.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+
+    // Every piece gets its own position, colour, speed and head start, so the
+    // shower looks natural instead of marching in step.
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.background = CONFETTI_COLOURS[i % CONFETTI_COLOURS.length];
+    piece.style.animationDuration = (2.4 + Math.random() * 2.2) + "s";
+    piece.style.animationDelay = (Math.random() * 1.6) + "s";
+    piece.style.width = (6 + Math.random() * 8) + "px";
+    piece.style.height = (10 + Math.random() * 10) + "px";
+
+    confettiBox.appendChild(piece);
+  }
+}
+
+
 // ===========================================================================
-// PART 10 - STARTING (AND RESTARTING) A GAME
+// PART 14 - THE SETTINGS PANEL
 // ===========================================================================
 
-function newGame() {
-  // Read whatever the player picked in the dropdowns.
-  currentCardSet = findById(CARD_SETS, cardSetSelect.value);
-  const wantedDifficulty = findById(DIFFICULTIES, difficultySelect.value);
+// Build a row of pill-shaped choices out of real radio buttons, so the arrow
+// keys and screen readers work with no extra effort from us.
+function buildOptions(container, groupName, items, selectedId, onChange) {
+  container.innerHTML = "";
 
-  // Fall back to a smaller grid if this card set is too small for the choice.
+  items.forEach(function (item) {
+    const label = document.createElement("label");
+    label.className = "option";
+
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = groupName;
+    input.value = item.id;
+
+    // Browsers try to be helpful by restoring which radio was ticked when the
+    // page is refreshed. That silently overrides the choice we just set here,
+    // so the pill and the description can end up disagreeing. Turning
+    // autocomplete off keeps this code the single source of truth.
+    input.autocomplete = "off";
+    input.checked = item.id === selectedId;
+
+    // Modern browsers highlight the chosen pill on their own, but we also set
+    // a class so older tablets show the selection too.
+    if (input.checked) label.classList.add("is-selected");
+
+    input.addEventListener("change", function () {
+      container.querySelectorAll(".option").forEach(function (other) {
+        other.classList.remove("is-selected");
+      });
+      label.classList.add("is-selected");
+      onChange(item);
+    });
+
+    const text = document.createElement("span");
+    text.textContent = item.label || item.name;
+
+    label.appendChild(input);
+    label.appendChild(text);
+    container.appendChild(label);
+  });
+}
+
+function buildSettings() {
+  buildOptions(difficultyOptions, "difficulty", DIFFICULTIES, wantedDifficulty.id,
+    function (item) {
+      wantedDifficulty = item;
+      refreshSetDescription();
+    });
+
+  buildOptions(cardSetOptions, "cardset", CARD_SETS, currentCardSet.id,
+    function (item) {
+      currentCardSet = item;
+      refreshSetDescription();
+      renderLeaderboard();
+    });
+
+  refreshSetDescription();
+}
+
+// Show the blurb for the chosen set and the rules for the chosen level, plus a
+// warning if the board will have to shrink.
+function refreshSetDescription() {
   const plan = chooseGrid(currentCardSet, wantedDifficulty);
+
+  difficultyRules.textContent = describeDifficulty(plan.difficulty);
+  setDescription.textContent = currentCardSet.description +
+    (plan.note ? "  " + plan.note : "");
+}
+
+
+// ===========================================================================
+// PART 15 - SWITCHING BETWEEN THE START SCREEN AND THE GAME
+// ===========================================================================
+
+function showStartScreen() {
+  stopTimer();
+  gameIsOver = false;
+  startScreen.hidden = false;
+  gameScreen.hidden = true;
+  resultScreen.hidden = true;
+  newGameButton.hidden = true;
+  settingsButton.hidden = true;
+  confettiBox.innerHTML = "";
+  document.body.classList.remove("is-dialog-open");
+
+  buildSettings();
+  renderLeaderboard();
+  resetIdleTimer();
+  startButton.focus();
+}
+
+// Deal a brand new board using whatever is currently selected.
+function newGame() {
+  const plan = chooseGrid(currentCardSet, wantedDifficulty);
+  currentDifficulty = plan.difficulty;
 
   // Reset everything back to the start.
   stopTimer();
-  firstCard = null;
-  secondCard = null;
+  endTurn();
   lockBoard = false;
+  gameIsOver = false;
   pairsFound = 0;
+  pairsInGame = currentDifficulty.pairs;
   moves = 0;
   seconds = 0;
-  pairsInGame = plan.difficulty.pairs;
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  mismatches = 0;
+  peeksLeft = currentDifficulty.peeks;
 
-  setDescription.textContent = currentCardSet.description +
-    (plan.note ? "  " + plan.note : "");
+  resultScreen.hidden = true;
+  confettiBox.innerHTML = "";
+  document.body.classList.remove("is-dialog-open");
+  startScreen.hidden = true;
+  gameScreen.hidden = false;
+  newGameButton.hidden = false;
+  settingsButton.hidden = false;
+  streakNote.innerHTML = "&nbsp;";
 
-  winScreen.classList.add("hidden");
-  buildBoard(buildDeck(currentCardSet, pairsInGame), plan.difficulty.columns);
+  gameSetName.textContent = currentCardSet.name + " · " + currentDifficulty.name +
+    " · " + currentDifficulty.columns + " × " + currentDifficulty.rows;
+
+  buildBoard(buildDeck(currentCardSet, pairsInGame), currentDifficulty.columns);
+  updatePeekButton();
   updateStats();
+  renderLeaderboard();   // keep the panel showing THIS game's set, not the last one
+  stopAttractMode();
+
+  announce("New game. " + pairsInGame + " pairs to find. " +
+           describeDifficulty(currentDifficulty));
 }
 
+
 // ===========================================================================
-// PART 11 - WIRING UP THE BUTTONS AND STARTING THE FIRST GAME
+// PART 16 - ATTRACT MODE
+// ===========================================================================
+//
+// If the start screen sits untouched for 30 seconds, a row of demo cards
+// starts flipping gently, to catch the eye of people walking past the table.
+
+function buildAttractStrip() {
+  // Real words from the game, so passers-by can see what it is about.
+  const faces = ["Seva", "Bhakti", "Katha", "Prem", "Gnan", "Shanti"];
+
+  faces.forEach(function (face, index) {
+    const card = document.createElement("div");
+    card.className = "attract-card";
+
+    const inner = document.createElement("div");
+    inner.className = "card-inner";
+    // Stagger the flips so they ripple along the row instead of moving as one.
+    inner.style.animationDelay = (index * 0.35) + "s";
+
+    const back = document.createElement("div");
+    back.className = "card-back";
+
+    const front = document.createElement("div");
+    front.className = "card-front is-word";
+    front.textContent = face;
+
+    inner.appendChild(back);
+    inner.appendChild(front);
+    card.appendChild(inner);
+    attractStrip.appendChild(card);
+  });
+}
+
+function stopAttractMode() {
+  attractStrip.classList.remove("is-attracting");
+  clearTimeout(idleTimerId);
+  idleTimerId = null;
+}
+
+function resetIdleTimer() {
+  stopAttractMode();
+
+  // Attract mode only ever runs on the start screen.
+  if (startScreen.hidden) return;
+
+  idleTimerId = setTimeout(function () {
+    attractStrip.classList.add("is-attracting");
+  }, ATTRACT_DELAY);
+}
+
+
+// ===========================================================================
+// PART 17 - THE MUTE BUTTON
 // ===========================================================================
 
-playAgainButton.addEventListener("click", newGame);
+function applyMuteState() {
+  muteToggle.setAttribute("aria-pressed", String(isMuted));
+  muteToggle.innerHTML = isMuted
+    ? '<span aria-hidden="true">🔇</span> Sound off'
+    : '<span aria-hidden="true">🔊</span> Sound on';
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  applyMuteState();
+
+  try {
+    localStorage.setItem(MUTE_KEY, isMuted ? "yes" : "no");
+  } catch (error) {
+    // Storage blocked. The setting just will not survive a refresh.
+  }
+
+  // A little confirmation beep when the sound comes back on.
+  if (!isMuted) {
+    ensureAudio();
+    playFlipSound();
+  }
+}
+
+function loadMuteState() {
+  try {
+    isMuted = localStorage.getItem(MUTE_KEY) === "yes";
+  } catch (error) {
+    isMuted = false;
+  }
+  applyMuteState();
+}
+
+
+// ===========================================================================
+// PART 18 - WIRING THE BUTTONS UP, AND STARTING EVERYTHING
+// ===========================================================================
+
+startButton.addEventListener("click", newGame);
 newGameButton.addEventListener("click", newGame);
-difficultySelect.addEventListener("change", newGame);
-cardSetSelect.addEventListener("change", newGame);
+playAgainButton.addEventListener("click", newGame);
+settingsButton.addEventListener("click", showStartScreen);
+resultSettingsButton.addEventListener("click", showStartScreen);
+muteToggle.addEventListener("click", toggleMute);
+peekButton.addEventListener("click", usePeek);
 
-fillDropdowns();
-newGame();
+clearScoresButton.addEventListener("click", function () {
+  try {
+    localStorage.removeItem(SCORES_KEY);
+  } catch (error) {
+    // Nothing to do.
+  }
+  renderLeaderboard();
+  announce("Best scores cleared.");
+});
+
+// Any sign of life on the start screen resets the attract-mode countdown.
+["pointerdown", "keydown", "touchstart"].forEach(function (eventName) {
+  document.addEventListener(eventName, resetIdleTimer, { passive: true });
+});
+
+buildAttractStrip();
+loadMuteState();
+showStartScreen();

@@ -1,141 +1,858 @@
-/* Memory Match - plain CSS, no frameworks. */
+/* ===========================================================================
+   MEMORY MATCH - styles
+   Plain CSS. No frameworks, no build step, nothing loaded from the internet.
+
+   DESIGN TEAM: every colour lives in the :root block below. Change it there
+   and the whole game changes. The look is "candlelit dinner": deep maroon,
+   warm saffron and gold, with cream text. Please keep text/background pairs
+   high-contrast - the tablets will be read across a table in low light.
+   =========================================================================== */
+
+:root {
+  /* --- The palette ------------------------------------------------------ */
+  --night: #24090c;          /* darkest background */
+  --maroon-deep: #3a1114;
+  --maroon: #571a1a;
+  --maroon-soft: #6d2420;
+  --saffron: #f0912b;
+  --saffron-deep: #d2701a;
+  --gold: #d9ab53;
+  --gold-bright: #f4dda1;
+  --cream: #f8ecd6;          /* main text on dark */
+  --cream-dim: #cbb094;      /* secondary text on dark */
+  --parchment: #fbf2df;      /* the face of a flipped card */
+  --ink: #34120f;            /* text on parchment */
+  --green: #3f8f5f;
+  --green-deep: #1d4a31;
+  --green-pale: #e6f6ea;
+  --danger: #e5634d;
+  --focus: #ffd98a;          /* focus ring - bright, so it shows on dark */
+
+  --radius: 18px;
+  --line: rgba(217, 171, 83, 0.34);   /* the gold hairline used everywhere */
+
+  /* The lotus motif on the back of every card. It is an SVG written directly
+     into this file as a data: URL, NOT a downloaded image, so it still works
+     with the wifi off. */
+  --lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23e8c67e' stroke-width='2.2' stroke-linecap='round' opacity='0.92'%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(30 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(90 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(120 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(150 50 50)'/%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+/* The [hidden] attribute is plain HTML for "not on the page right now".
+   !important makes sure it beats the display rules further down. */
+[hidden] { display: none !important; }
 
 body {
-  font-family: system-ui, sans-serif;
-  background: #fff8ee;
-  color: #4a1d1d;
+  margin: 0;
+  padding: 0 16px 48px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 16px;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(240, 145, 43, 0.20), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 8%, rgba(217, 171, 83, 0.14), transparent 62%),
+    radial-gradient(ellipse 90% 60% at 50% 105%, rgba(87, 26, 26, 0.75), transparent 70%),
+    linear-gradient(170deg, var(--maroon-deep) 0%, var(--night) 55%, #1a0608 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+
+  /* Kiosk friendliness: no double-tap zoom, no grey tap flash on tablets, and
+     no accidental text selection when someone drags across a card. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* A serif face for headings gives the page a calmer, more formal feel than
+   the interface font. Both are already on every device - nothing to download. */
+.display {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* While the result dialog is open, stop the page behind it from scrolling.
+   On a touchscreen it is otherwise very easy to drag the board around by
+   accident while reaching for "Play Again". */
+body.is-dialog-open { overflow: hidden; }
+
+/* Visible only to screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A chunky, bright focus ring, easy to follow on a dark screen. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------------------
+   HEADER
+   --------------------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+/* A lotus medallion next to the title. */
+.brand-mark {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background:
+    var(--lotus) center / 74% no-repeat,
+    radial-gradient(circle at 50% 30%, var(--maroon-soft), var(--maroon-deep) 70%);
+  box-shadow: 0 0 22px rgba(240, 145, 43, 0.22);
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(23px, 3.4vw, 32px);
+  color: var(--gold-bright);
+  letter-spacing: 0.6px;
+}
+
+.brand-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------------------
+   BUTTONS - all comfortably big enough to tap on a tablet
+   --------------------------------------------------------------------------- */
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  min-height: 50px;
+  padding: 13px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--saffron), var(--saffron-deep));
+  color: #2b0d06;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px) scale(0.985); }
+
+.btn:disabled {
+  filter: grayscale(0.6) brightness(0.7);
+  cursor: default;
+  box-shadow: none;
+}
+
+.btn-quiet {
+  background: rgba(255, 245, 225, 0.06);
+  border-color: var(--line);
+  color: var(--cream);
+  box-shadow: none;
+}
+
+.btn-quiet:hover { background: rgba(255, 245, 225, 0.13); }
+
+.btn-big {
+  font-size: 19px;
+  min-height: 62px;
+  padding: 18px 52px;
+  letter-spacing: 0.4px;
+}
+
+.btn-small {
+  min-height: 42px;
+  padding: 9px 18px;
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   PANELS
+   --------------------------------------------------------------------------- */
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.panel {
+  max-width: 800px;
+  margin: 28px auto;
+  padding: 30px 28px;
+  background:
+    linear-gradient(165deg, rgba(109, 36, 32, 0.55), rgba(36, 9, 12, 0.72));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 226, 175, 0.10);
   text-align: center;
-  padding: 20px;
 }
 
-/* Anything with this class is hidden from the page. */
-.hidden {
-  display: none;
+.panel h2 {
+  margin: 0 0 10px;
+  color: var(--gold-bright);
+  font-size: clamp(22px, 3vw, 30px);
 }
 
-/* The difficulty / card set controls. */
-#settings {
+.panel-intro {
+  max-width: 560px;
+  margin: 0 auto 26px;
+  color: var(--cream-dim);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.panel-small {
+  max-width: 520px;
+  padding: 22px 20px;
+}
+
+.field { margin-bottom: 24px; }
+
+.field-label {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* The difficulty / card-set choosers. */
+.options {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
   gap: 10px;
 }
 
-#settings select,
-#settings button {
-  font-size: 16px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid #b3541e;
+/* The real radio input is hidden, and the label around it becomes the button.
+   Hiding it this way (not display:none) keeps it reachable by keyboard. */
+.option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
 }
 
-#settings button {
-  background: #8c2f1f;
-  color: #fff;
-  border-color: #8c2f1f;
+.option {
+  display: inline-block;
+  min-height: 50px;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 245, 225, 0.05);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
 
-#set-description {
-  max-width: 640px;
-  margin: 10px auto;
-  color: #6b4a34;
+.option:hover { background: rgba(255, 245, 225, 0.12); }
+
+/* Two ways of showing the selected pill, so it still works on older tablets:
+   :has() on modern browsers, and the .is-selected class JavaScript adds. */
+.option:has(input:checked),
+.option.is-selected {
+  background: linear-gradient(180deg, var(--saffron), var(--saffron-deep));
+  border-color: var(--gold-bright);
+  color: #2b0d06;
+  box-shadow: 0 0 18px rgba(240, 145, 43, 0.35);
 }
 
-/* The row of numbers above the board. */
-#stats {
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The one-line summary of what the chosen difficulty actually does. */
+.rules-line {
+  margin: 12px auto 0;
+  max-width: 560px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--gold);
+}
+
+.set-description {
+  min-height: 44px;
+  margin: 0 auto 26px;
+  max-width: 580px;
+  color: var(--cream-dim);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------------------
+   SCOREBOARD
+   --------------------------------------------------------------------------- */
+
+.game-set-name {
+  margin: 24px 0 16px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.stats {
   display: flex;
   justify-content: center;
-  gap: 24px;
-  font-size: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-/* The board is a grid. JavaScript sets --columns to 4, 5 or 6 depending on
-   the difficulty the player picked. */
+/* Each number sits in its own little pill. */
+.stat {
+  min-width: 86px;
+  padding: 8px 16px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 245, 225, 0.05);
+}
+
+.stat-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.stat strong {
+  font-size: clamp(19px, 2.6vw, 24px);
+  font-weight: 700;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;   /* stops the clock jiggling */
+}
+
+/* The clock turns red and pulses in the last 20 seconds. */
+.stat.is-urgent { border-color: var(--danger); }
+.stat.is-urgent strong {
+  color: var(--danger);
+  animation: urgentPulse 1s ease-in-out infinite;
+}
+
+@keyframes urgentPulse {
+  50% { opacity: 0.45; }
+}
+
+.game-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  min-height: 44px;
+}
+
+.streak-note {
+  margin: 0;
+  min-width: 150px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--saffron);
+}
+
+/* ---------------------------------------------------------------------------
+   THE BOARD AND THE CARDS
+   --------------------------------------------------------------------------- */
+
+/* JavaScript sets --columns to 4, 5 or 6 depending on the difficulty. */
 #board {
   display: grid;
   grid-template-columns: repeat(var(--columns, 4), 1fr);
-  gap: 10px;
-  max-width: 760px;
-  margin: 20px auto;
+  gap: clamp(6px, 1vw, 12px);
+  width: 100%;
+  max-width: min(100%, 860px);
+  margin: 0 auto;
 }
 
-/* Every card is a button so it works with the mouse AND the keyboard. */
+/* Each card is a real <button>, which is what makes Tab, Enter and Space work
+   without us writing a single line of keyboard code. */
 .card {
+  position: relative;
   aspect-ratio: 3 / 4;
-  border: 2px solid #b3541e;
-  border-radius: 10px;
-  background: #e8892b;
+  padding: 0;
+  border: none;
+  background: none;
   cursor: pointer;
-  padding: 4px;
+  perspective: 1000px;   /* gives the flip its 3D depth */
+
+  /* Makes this card a "container", so the text on it can be sized as a
+     percentage of the CARD's width (the cqw unit below) instead of the
+     window's. That is what keeps a word readable and unbroken whether it is
+     on a big 4x4 card or a small 6x6 one. */
+  container-type: inline-size;
+}
+
+/* Matched cards are disabled so the keyboard skips them. Browsers grey
+   disabled buttons out by default, which we do not want here. */
+.card[disabled] {
+  cursor: default;
+  opacity: 1;
+}
+
+/* The part that actually rotates. */
+.card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 1.15, 0.45, 1);
+}
+
+.card.is-face-up .card-inner,
+.card.is-matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* The two faces sit on top of one another; backface-visibility hides
+   whichever one is currently turned away from us. */
+.card-back,
+.card-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  border-radius: 13px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   overflow: hidden;
 }
 
-/* The face is hidden while the card is face down. */
-.card-face {
-  display: none;
-  font-size: clamp(11px, 1.6vw, 16px);
-  line-height: 1.25;
-  color: #4a1d1d;
+/* The card back: deep maroon, a gold lotus, and a fine gold ring inside the
+   edge (that is what the inset box-shadow draws). */
+.card-back {
+  background:
+    var(--lotus) center / 58% no-repeat,
+    radial-gradient(circle at 50% 42%, rgba(240, 145, 43, 0.22), transparent 58%),
+    linear-gradient(155deg, var(--maroon-soft) 0%, var(--maroon) 45%, #360f10 100%);
+  border: 1px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 3px rgba(36, 9, 12, 0.85),
+    inset 0 0 0 4px rgba(217, 171, 83, 0.45),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-/* Symbol cards are short, so they can be much bigger. */
-.card-face:not(.card-portrait) {
-  word-break: break-word;
+.card:hover:not([disabled]) .card-back {
+  filter: brightness(1.16);
+  box-shadow:
+    inset 0 0 0 3px rgba(36, 9, 12, 0.85),
+    inset 0 0 0 4px var(--gold-bright),
+    0 10px 24px rgba(0, 0, 0, 0.6);
 }
 
-/* The placeholder portrait frame, used until real photos are added. */
-.card-portrait {
-  font-weight: 700;
-  font-size: clamp(14px, 2.4vw, 22px);
-  border: 2px solid #c9a227;
-  border-radius: 50% 50% 8px 8px;
-  padding: 10px 6px;
+/* The card front: what the player has to read and remember. */
+.card-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(170deg, #fffaf0, var(--parchment) 60%, #f2e4c8 100%);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  text-align: center;
+  /* Two font-size lines on purpose. The first is a fallback for older
+     browsers; the second (cqw = % of the card's width) is what modern
+     browsers use, and any browser that does not understand it just ignores
+     the line and keeps the fallback. */
+  font-size: clamp(10px, 1.25vw, 14.5px);
+  font-size: clamp(8.5px, 13cqw, 15.5px);
+  line-height: 1.3;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 3px rgba(217, 171, 83, 0.25), 0 6px 16px rgba(0, 0, 0, 0.45);
+
+  /* "anywhere" (rather than "break-word") is deliberate: it is the one that
+     also lets the text shrink inside a flex box, which is what stops a long
+     word being clipped off at the card edge. Hyphens stay OFF, because
+     splitting a Sanskrit term with a hyphen ("Parama-tma") reads badly. */
+  overflow-wrap: anywhere;
+  hyphens: none;
 }
 
-.card-face img {
+/* Long words get a smaller size so they fit rather than break. */
+.card-front.is-long {
+  font-size: clamp(9px, 1.05vw, 12.5px);
+  font-size: clamp(8px, 11cqw, 13.5px);
+}
+
+/* Single words (like "Vairagya") are the prompt side, so make them stand out
+   from the sentence-length meaning on the other card. */
+.card-front.is-word {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(12px, 1.85vw, 20px);
+  font-size: clamp(10px, 19cqw, 23px);
+  font-weight: 400;
+  color: var(--maroon);
+  letter-spacing: 0.3px;
+}
+
+/* A long word ("Paramatma", "Bhaktachintamani") needs to come down a size so
+   it still fits across the card. */
+.card-front.is-word.is-long {
+  font-size: clamp(10px, 1.35vw, 15px);
+  font-size: clamp(8.5px, 13.5cqw, 18px);
+  letter-spacing: 0;
+}
+
+/* The placeholder "portrait" used until the Media team adds real photos. */
+.card-front.is-portrait {
+  flex-direction: column;
+  gap: 5px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(13px, 2.1vw, 21px);
+  font-weight: 400;
+  color: var(--maroon);
+  background:
+    radial-gradient(circle at 50% 33%, #fff 0 36%, transparent 37%),
+    linear-gradient(180deg, #fff8e8, #f0e0c0);
+}
+
+.card-front.is-portrait .portrait-caption {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8a6a4a;
+}
+
+.card-front img {
   max-width: 100%;
   max-height: 100%;
+  border-radius: 9px;
 }
 
-/* A card that is face up shows its face on a light background. */
-.card.is-face-up {
-  background: #fffdf7;
+/* A matched pair: green, glowing, and out of play. */
+.card.is-matched .card-front {
+  background: linear-gradient(170deg, #f2fbf3, var(--green-pale));
+  border-color: var(--green);
+  color: var(--green-deep);
+  box-shadow: inset 0 0 0 3px rgba(63, 143, 95, 0.3), 0 0 22px rgba(63, 143, 95, 0.45);
+  animation: matchPulse 0.75s ease;
 }
 
-.card.is-face-up .card-face {
-  display: block;
+@keyframes matchPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(120, 220, 150, 0.65); }
+  50%  { box-shadow: 0 0 0 16px rgba(120, 220, 150, 0); transform: rotateY(180deg) scale(1.06); }
+  100% { box-shadow: 0 0 0 0 rgba(120, 220, 150, 0); }
 }
 
-/* A matched pair stays face up and turns green. */
-.card.is-matched {
-  background: #eaf7e8;
-  border-color: #4a8a3c;
-  cursor: default;
+/* A wrong guess: a short, subtle shake and a red edge. */
+.card.is-wrong { animation: shake 0.42s ease; }
+
+.card.is-wrong .card-front {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 3px rgba(229, 99, 77, 0.35), 0 0 20px rgba(229, 99, 77, 0.4);
 }
 
-.card.is-matched .card-face {
-  display: block;
-  color: #2c5a22;
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  38% { transform: translateX(7px); }
+  58% { transform: translateX(-5px); }
+  78% { transform: translateX(3px); }
 }
 
-/* The congratulations panel. */
-#win-screen {
-  max-width: 420px;
-  margin: 0 auto;
+/* Expert mode slides the unmatched cards to new places mid-game. */
+.card.is-reshuffling { animation: reshuffle 0.55s ease; }
+
+@keyframes reshuffle {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-14px) scale(0.9); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* ---------------------------------------------------------------------------
+   LEADERBOARD
+   --------------------------------------------------------------------------- */
+
+.leaderboard-set {
+  margin: -4px 0 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--saffron);
+}
+
+/* If the table is ever too wide for the screen, it scrolls on its own rather
+   than pushing the whole page sideways. */
+.table-scroll { overflow-x: auto; }
+
+.scores {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.scores th,
+.scores td {
+  padding: 10px 6px;
+  border-bottom: 1px solid rgba(217, 171, 83, 0.18);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.scores th {
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.scores td {
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+
+.scores tr:last-child td { border-bottom: none; }
+
+.leaderboard-note {
+  margin: 12px 0 14px;
+  font-size: 12px;
+  color: var(--cream-dim);
+}
+
+/* ---------------------------------------------------------------------------
+   RESULT SCREEN
+   --------------------------------------------------------------------------- */
+
+.result-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 20px;
-  border: 2px solid #c9a227;
-  border-radius: 14px;
-  background: #fffdf3;
+  background: rgba(20, 5, 7, 0.72);
+  backdrop-filter: blur(4px);
 }
 
-#play-again {
-  font-size: 18px;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 999px;
-  background: #8c2f1f;
-  color: #fff;
-  cursor: pointer;
+.result-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 460px);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 34px 28px;
+  text-align: center;
+  background: linear-gradient(165deg, rgba(109, 36, 32, 0.96), rgba(30, 8, 10, 0.98));
+  border: 1px solid var(--gold);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 60px rgba(240, 145, 43, 0.18);
+  animation: popIn 0.45s cubic-bezier(0.2, 1.25, 0.4, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(26px) scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+
+.result-card h2 {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 5vw, 34px);
+  color: var(--gold-bright);
+}
+
+.result-sub { margin: 0 0 18px; color: var(--cream-dim); font-size: 15px; }
+
+/* The big points number. */
+.result-score {
+  margin: 0 0 22px;
+  line-height: 1;
+}
+
+.result-score span:first-child {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 62px;
+  color: var(--saffron);
+  text-shadow: 0 0 30px rgba(240, 145, 43, 0.5);
+}
+
+.result-score-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.result-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.result-stats .stat { min-width: 78px; padding: 7px 12px; }
+.result-stats .stat strong { font-size: 19px; }
+
+.result-record {
+  min-height: 24px;
+  margin: 0 0 22px;
+  font-weight: 700;
+  color: var(--saffron);
+  text-shadow: 0 0 16px rgba(240, 145, 43, 0.4);
+}
+
+.result-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Confetti: JavaScript drops a pile of these little pieces in, and this
+   animation floats them down the screen. */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -24px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(-12vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(108vh) rotate(760deg); opacity: 0.85; }
+}
+
+/* ---------------------------------------------------------------------------
+   ATTRACT MODE - gentle demo flipping on the start screen
+   --------------------------------------------------------------------------- */
+
+.attract-strip {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+  opacity: 0.3;              /* sits there quietly as decoration... */
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.attract-strip.is-attracting { opacity: 1; }   /* ...and lights up when idle */
+
+.attract-card {
+  position: relative;
+  width: 54px;
+  height: 72px;
+  perspective: 500px;
+}
+
+.attract-card .card-inner { transition: none; }
+
+.attract-card .card-front,
+.attract-card .card-back { border-radius: 10px; }
+
+.attract-card .card-front {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--maroon);
+}
+
+.attract-strip.is-attracting .card-inner {
+  animation: attractFlip 6s ease-in-out infinite;
+}
+
+@keyframes attractFlip {
+  0%, 40%  { transform: rotateY(0deg); }
+  50%, 84% { transform: rotateY(180deg); }
+  100%     { transform: rotateY(0deg); }
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE - phone, tablet, laptop
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 680px) {
+  body { padding: 0 10px 36px; }
+  .panel { padding: 22px 15px; margin: 18px auto; }
+  .option { padding: 12px 15px; font-size: 14px; min-height: 46px; }
+  .brand-sub { display: none; }
+  .brand-mark { width: 42px; height: 42px; }
+  .btn-big { padding: 16px 34px; font-size: 17px; }
+  .stat { min-width: 68px; padding: 7px 10px; }
+
+  /* Cards get taller and tighter on a phone, because the meaning side is a
+     whole sentence and it needs the extra lines to stay readable. */
+  .card { aspect-ratio: 5 / 7; }
+  .card-back, .card-front { border-radius: 10px; padding: 3px; }
+  .card-front { line-height: 1.22; }
+}
+
+/* On a wide screen a 6x6 board would stretch out awkwardly, so cap it. */
+@media (min-width: 900px) {
+  #board { max-width: 780px; }
+}
+
+/* ---------------------------------------------------------------------------
+   ACCESSIBILITY - respect the "reduce motion" setting in the operating system
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner { transition: none; }
+  .card.is-wrong,
+  .card.is-reshuffling,
+  .card.is-matched .card-front,
+  .result-card,
+  .stat.is-urgent strong { animation: none; }
+  .confetti { display: none; }
+  .attract-strip.is-attracting .card-inner { animation: none; }
 }

@@ -4,42 +4,152 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Memory Match</title>
+
+  <!-- Everything this page needs is inside this repo. Nothing is loaded from
+       the internet: no fonts, no scripts, no images. That means the game works
+       perfectly with the wifi switched off. Please keep it that way. -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>Memory Match</h1>
+  <!-- ===================================================================== -->
+  <!-- HEADER - always on screen                                             -->
+  <!-- ===================================================================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <h1>Memory Match</h1>
+        <p class="brand-sub">Test your satsang knowledge</p>
+      </span>
+    </div>
 
-  <!-- Settings: pick a difficulty and a card set, then start. -->
-  <div id="settings">
-    <label for="difficulty-select">Difficulty</label>
-    <select id="difficulty-select"></select>
+    <div class="topbar-actions">
+      <!-- aria-pressed tells a screen reader whether sound is currently on. -->
+      <button id="mute-toggle" class="btn btn-quiet btn-small" type="button" aria-pressed="false">
+        <span aria-hidden="true">🔊</span> Sound on
+      </button>
+      <button id="settings-button" class="btn btn-quiet btn-small" type="button" hidden>
+        <span aria-hidden="true">⚙</span> Settings
+      </button>
+      <button id="new-game-button" class="btn btn-small" type="button" hidden>New Game</button>
+    </div>
+  </header>
 
-    <label for="cardset-select">Card set</label>
-    <select id="cardset-select"></select>
+  <main>
 
-    <button id="new-game">New Game</button>
+    <!-- =================================================================== -->
+    <!-- START SCREEN - pick a difficulty and a card set, then play          -->
+    <!-- =================================================================== -->
+    <section id="start-screen" class="panel">
+      <h2 class="display">Choose your game</h2>
+      <p class="panel-intro">
+        The two halves of a pair never look the same — you have to know what
+        goes with what. Match the word to its meaning, the festival to what it
+        marks, the sant to what they are known for. Remembering where a card is
+        only gets you half way.
+      </p>
+
+      <!-- role="radiogroup" plus real radio inputs means the arrow keys work
+           for free, and screen readers announce the group properly. -->
+      <div class="field">
+        <p class="field-label" id="difficulty-label">Difficulty</p>
+        <div id="difficulty-options" class="options" role="radiogroup"
+             aria-labelledby="difficulty-label"></div>
+        <p id="difficulty-rules" class="rules-line"></p>
+      </div>
+
+      <div class="field">
+        <p class="field-label" id="cardset-label">Card set</p>
+        <div id="cardset-options" class="options" role="radiogroup"
+             aria-labelledby="cardset-label"></div>
+      </div>
+
+      <p id="set-description" class="set-description"></p>
+
+      <button id="start-button" class="btn btn-big" type="button">Start Playing</button>
+
+      <!-- Attract mode: after about 30 seconds of nobody touching anything,
+           these demo cards flip gently to draw people over to the table.
+           aria-hidden because it is purely decorative. -->
+      <div id="attract-strip" class="attract-strip" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GAME SCREEN                                                         -->
+    <!-- =================================================================== -->
+    <section id="game-screen" hidden>
+      <p id="game-set-name" class="game-set-name"></p>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Pairs</span><strong id="stat-pairs">0 / 8</strong></div>
+        <div class="stat"><span class="stat-label">Score</span><strong id="stat-score">0</strong></div>
+        <div class="stat"><span class="stat-label">Moves</span><strong id="stat-moves">0</strong></div>
+        <div class="stat"><span class="stat-label" id="time-label">Time</span><strong id="stat-time">0:00</strong></div>
+      </div>
+
+      <div class="game-tools">
+        <!-- Reveals the board briefly, but it costs points and there are only
+             so many. Using one is a real decision, not a free hint. -->
+        <button id="peek-button" class="btn btn-quiet btn-small" type="button"></button>
+        <p id="streak-note" class="streak-note">&nbsp;</p>
+      </div>
+
+      <!-- JavaScript fills this with one <button> per card. -->
+      <div id="board" role="group" aria-label="Memory match cards"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LEADERBOARD - best scores saved on this device                      -->
+    <!-- =================================================================== -->
+    <aside id="leaderboard" class="panel panel-small">
+      <h2 class="display">Best scores</h2>
+      <p class="leaderboard-set" id="leaderboard-set"></p>
+      <div class="table-scroll">
+        <table class="scores">
+          <thead>
+            <tr><th>Grid</th><th>Score</th><th>Fastest</th><th>Moves</th></tr>
+          </thead>
+          <tbody id="scores-body"></tbody>
+        </table>
+      </div>
+      <p class="leaderboard-note">Saved on this device only.</p>
+      <button id="clear-scores" class="btn btn-quiet btn-small" type="button">Clear best scores</button>
+    </aside>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RESULT SCREEN - covers the page when the game ends, won or lost       -->
+  <!-- ===================================================================== -->
+  <div id="result-screen" class="result-screen" hidden>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+    <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <h2 id="result-title" class="display">Jay Swaminarayan!</h2>
+      <p id="result-sub" class="result-sub">You found every pair.</p>
+
+      <p class="result-score"><span id="result-points">0</span><span class="result-score-label">points</span></p>
+
+      <div class="result-stats">
+        <div class="stat"><span class="stat-label">Pairs</span><strong id="result-pairs">0</strong></div>
+        <div class="stat"><span class="stat-label">Time</span><strong id="result-time">0:00</strong></div>
+        <div class="stat"><span class="stat-label">Moves</span><strong id="result-moves">0</strong></div>
+        <div class="stat"><span class="stat-label">Best run</span><strong id="result-streak">0</strong></div>
+      </div>
+
+      <p id="result-record" class="result-record"></p>
+
+      <div class="result-buttons">
+        <button id="play-again" class="btn btn-big" type="button">Play Again</button>
+        <button id="result-settings" class="btn btn-quiet" type="button">Change settings</button>
+      </div>
+    </div>
   </div>
 
-  <!-- A short line describing the card set that is currently in play. -->
-  <p id="set-description"></p>
-
-  <!-- The scoreboard: pairs found, moves taken, and time elapsed. -->
-  <div id="stats">
-    <span>Pairs: <strong id="stat-pairs">0 / 8</strong></span>
-    <span>Moves: <strong id="stat-moves">0</strong></span>
-    <span>Time: <strong id="stat-time">0:00</strong></span>
-  </div>
-
-  <!-- The cards get created by JavaScript and dropped inside this box. -->
-  <div id="board"></div>
-
-  <!-- Hidden until every pair has been found. -->
-  <div id="win-screen" class="hidden">
-    <h2>Well done!</h2>
-    <p id="win-summary"></p>
-    <button id="play-again">Play Again</button>
-  </div>
+  <!-- Screen readers read anything we put in here out loud, without moving the
+       keyboard focus. Used to announce matches, misses and the result. -->
+  <p id="announcer" class="sr-only" aria-live="polite"></p>
 
   <script src="script.js"></script>
 </body>
