@@ -10,11 +10,22 @@
 
   <h1>Memory Match</h1>
 
-  <!-- The scoreboard shows how many pairs have been found so far. -->
-  <p id="score">Pairs found: 0 of 8</p>
+  <!-- The scoreboard: pairs found, moves taken, and time elapsed. -->
+  <div id="stats">
+    <span>Pairs: <strong id="stat-pairs">0 / 8</strong></span>
+    <span>Moves: <strong id="stat-moves">0</strong></span>
+    <span>Time: <strong id="stat-time">0:00</strong></span>
+  </div>
 
   <!-- The cards get created by JavaScript and dropped inside this box. -->
   <div id="board"></div>
+
+  <!-- Hidden until every pair has been found. -->
+  <div id="win-screen" class="hidden">
+    <h2>Well done!</h2>
+    <p id="win-summary"></p>
+    <button id="play-again">Play Again</button>
+  </div>
 
   <script src="script.js"></script>
 </body>
