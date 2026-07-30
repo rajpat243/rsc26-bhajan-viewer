@@ -1,5 +1,5 @@
 // ===========================================================================
-// MEMORY MATCH
+// MEMORY MATCH  ·  Dradh Priti
 // Plain JavaScript. No frameworks, no build step, no npm, nothing downloaded
 // from the internet. Double-click index.html and it runs.
 //
@@ -14,8 +14,8 @@
 //    things". Remembering where a card is only gets you half way.
 // 2. Points, not just a timer. A run of correct matches is worth more, and a
 //    wrong guess costs you.
-// 3. The harder levels flip cards back faster, put you on a countdown, and on
-//    Expert they quietly move the unmatched cards around mid-game.
+// 3. The harder levels flip cards back faster, put you on a countdown, and
+//    move the unmatched cards around mid-game.
 // ===========================================================================
 
 
@@ -24,6 +24,10 @@
 // ===========================================================================
 //
 // >>> CONTENT LEAD: this whole section is yours. <<<
+//
+// The card sets follow the four pillars of the Dradh Priti theme:
+//     SHASTRA · SIDDHANT · SANSTHA · SATPURUSH
+// plus one lighter set of festivals.
 //
 // Every card set is a list of PAIRS. Each pair has two sides:
 //   a = what shows on one card   (the short prompt)
@@ -35,7 +39,7 @@
 // To add a pair, copy a line and change the text. To remove one, delete the
 // whole line. Nothing else in this file needs to change. If a set ends up too
 // small for a grid size, the game notices and drops to a smaller grid on its
-// own, so you can never break it by removing a line.
+// own, so you cannot break it by removing a line.
 //
 // !!! ACCURACY CHECK REQUIRED BEFORE THE GALA !!!
 // Everything below was written from widely-published, commonly-used sources,
@@ -49,97 +53,150 @@
 
 const CARD_SETS = [
   // -------------------------------------------------------------------------
-  // SET 1 - Satsang words matched to their meanings.
-  // Everyday, widely-used satsang words. The meanings are deliberately short
-  // and plain so they fit on a card, and so a guest who has never been to a
-  // mandir can still take part.
+  // PILLAR 1 - SHASTRA. The scriptures, matched to what each one is.
   //
-  // >>> CONTENT LEAD: check the meanings read well in plain English. <<<
+  // >>> CONTENT LEAD: these are one-line summaries of very large works, so
+  // check that each is fair as well as correct. <<<
   // -------------------------------------------------------------------------
   {
-    id: "terms",
-    name: "Satsang Words",
-    description: "Match each word to what it means. The friendliest set to start with, and a lovely one for guests who are new to satsang.",
+    id: "shastra",
+    name: "Shastra",
+    tagline: "Scriptures",
+    accent: "amber",
+    description: "The scriptures, matched to what each one is. The toughest set for most players — read the cards carefully.",
     pairs: [
-      // --- The four pillars from the Dradh Priti logo ---------------------
-      // These four are the theme of the event, so they lead the set.
-      // >>> CONTENT LEAD: these are doctrinal terms, not everyday words.
-      // Please have a senior volunteer confirm the wording of all four. <<<
-      { a: "Shastra",   b: "The sacred scriptures" },                      // VERIFY
-      { a: "Siddhant",  b: "The core principles of the faith" },           // VERIFY
-      { a: "Sanstha",   b: "The organisation that upholds the satsang" },  // VERIFY
-      { a: "Satpurush", b: "The God-realised guru" },                      // VERIFY
-      { a: "Dradh Priti", b: "Firm, unshakeable love for God" },           // VERIFY
-
-      { a: "Satsang",   b: "Keeping the company of the holy and the true" },
-      { a: "Bhakti",    b: "Loving devotion to God" },
-      { a: "Seva",      b: "Selfless service" },
-      { a: "Guru",      b: "A spiritual teacher and guide" },
-      { a: "Murti",     b: "The sacred image of God in a mandir" },
-      { a: "Mandir",    b: "A temple; the house of God" },
-      { a: "Darshan",   b: "Beholding the sacred murti" },
-      { a: "Aarti",     b: "Waving lighted wicks before the murti" },
-      { a: "Prasad",    b: "Food offered to God, then shared" },
-      { a: "Kirtan",    b: "A devotional song sung in praise of God" },
-      { a: "Katha",     b: "A spiritual discourse" },
-      { a: "Dharma",    b: "Righteous living and duty" },
-      { a: "Gnan",      b: "Spiritual knowledge" },
-      { a: "Vairagya",  b: "Detachment from worldly things" },
-      { a: "Prarthana", b: "Prayer" },
-      { a: "Atma",      b: "The soul" },
-      { a: "Paramatma", b: "The supreme soul; God" },
-      { a: "Moksha",    b: "Freedom from the cycle of birth and death" }
+      { a: "Vachanamrut",      b: "The collected discourses of Bhagwan Swaminarayan" },      // VERIFY
+      { a: "Shikshapatri",     b: "A letter of verses on daily conduct" },                   // VERIFY
+      { a: "Swamini Vato",     b: "The spiritual talks of Gunatitanand Swami" },             // VERIFY
+      { a: "Bhaktachintamani", b: "Nishkulanand Swami's account of Bhagwan Swaminarayan" },  // VERIFY
+      { a: "Satsangi Jivan",   b: "A Sanskrit account of Bhagwan Swaminarayan's life" },     // VERIFY
+      { a: "Harililamrut",     b: "A Gujarati epic on Bhagwan Swaminarayan's life" },        // VERIFY
+      { a: "Bhagavad Gita",    b: "Bhagwan Krishna's teaching to Arjun" },
+      { a: "Ramayan",          b: "The story of Bhagwan Ram" },
+      { a: "Mahabharat",       b: "The great epic that contains the Bhagavad Gita" },
+      { a: "Upanishads",       b: "Ancient texts on the soul and God" },
+      { a: "Vedas",            b: "The oldest of the Hindu scriptures" },
+      { a: "Puranas",          b: "Ancient collections of stories of God" }
     ]
   },
 
   // -------------------------------------------------------------------------
-  // SET 2 - Everyday Gujarati words matched to their English meaning.
-  // Good for the mixed tables at the gala: someone who grew up speaking
-  // Gujarati and someone who did not can play this together and both learn
-  // something.
+  // PILLAR 2 - SIDDHANT. The core principles, matched to their meaning.
   //
-  // >>> CONTENT LEAD: transliteration into English letters varies a lot from
-  // family to family (Phool / Ful, Suraj / Suryа). Pick whichever spellings
-  // your group actually uses and make them consistent across the whole set.
+  // >>> CONTENT LEAD: these are doctrinal terms, not everyday words. Please
+  // have a senior volunteer read every line. Some of these are understood
+  // differently by different groups - if a line does not match how your group
+  // teaches it, change or remove it. <<<
   // -------------------------------------------------------------------------
   {
-    id: "gujarati",
-    name: "Gujarati Words",
-    description: "Match each Gujarati word to its English meaning. Great for mixed tables — everyone at the table learns something.",
+    id: "siddhant",
+    name: "Siddhant",
+    tagline: "Principles",
+    accent: "violet",
+    description: "The core principles, matched to what they mean. Needs a clear head — several of these are close in meaning.",
     pairs: [
-      { a: "Ghar",    b: "Home" },
-      { a: "Mata",    b: "Mother" },
-      { a: "Pita",    b: "Father" },
-      { a: "Bhai",    b: "Brother" },
-      { a: "Ben",     b: "Sister" },
-      { a: "Mitra",   b: "Friend" },
-      { a: "Paani",   b: "Water" },
-      { a: "Bhojan",  b: "A meal; food" },
-      { a: "Pustak",  b: "Book" },
-      { a: "Divas",   b: "Day" },
-      { a: "Raat",    b: "Night" },
-      { a: "Suraj",   b: "Sun" },
-      { a: "Chandra", b: "Moon" },
-      { a: "Phool",   b: "Flower" },
-      { a: "Vruksh",  b: "Tree" },
-      { a: "Satya",   b: "Truth" },
-      { a: "Prem",    b: "Love" },
-      { a: "Aanand",  b: "Joy; bliss" }
+      { a: "Atma",          b: "The soul" },
+      { a: "Paramatma",     b: "The supreme soul; God" },
+      { a: "Aksharbrahman", b: "The eternal, ideal devotee of God" },                  // VERIFY
+      { a: "Bhakti",        b: "Loving devotion to God" },
+      { a: "Dharma",        b: "Righteous living and duty" },
+      { a: "Gnan",          b: "Spiritual knowledge" },
+      { a: "Vairagya",      b: "Detachment from worldly things" },
+      { a: "Ekantik Dharma", b: "Dharma, gnan, vairagya and bhakti held together" },   // VERIFY
+      { a: "Moksha",        b: "Freedom from the cycle of birth and death" },
+      { a: "Maya",          b: "What keeps the soul from knowing God" },               // VERIFY
+      { a: "Karma",         b: "Action, and the results it brings" },                  // VERIFY
+      { a: "Nishtha",       b: "Steadfast faith" }                                     // VERIFY
     ]
   },
 
   // -------------------------------------------------------------------------
-  // SET 3 - Festivals and utsavs matched to what they mark.
-  // These are the festivals most likely to be familiar to people at the gala.
+  // PILLAR 3 - SANSTHA. Satsang life and the things that hold it together.
   //
-  // >>> CONTENT LEAD: check each description, and check the dates//meanings
-  // match how your group observes them. Some festivals are marked slightly
-  // differently in different places. <<<
+  // >>> CONTENT LEAD: check these are the words your group actually uses.
+  // Names for groups and activities vary between sansthas and between
+  // countries. <<<
+  // -------------------------------------------------------------------------
+  {
+    id: "sanstha",
+    name: "Sanstha",
+    tagline: "Community",
+    accent: "teal",
+    description: "The words of satsang life — the people, places and gatherings that hold it together.",
+    pairs: [
+      { a: "Satsang",     b: "Keeping the company of the holy and the true" },
+      { a: "Mandir",      b: "A temple; the house of God" },
+      { a: "Murti",       b: "The sacred image of God in a mandir" },
+      { a: "Darshan",     b: "Beholding the sacred murti" },
+      { a: "Aarti",       b: "Waving lighted wicks before the murti" },
+      { a: "Prasad",      b: "Food offered to God, then shared" },
+      { a: "Seva",        b: "Selfless service" },
+      { a: "Sabha",       b: "A satsang assembly" },                        // VERIFY
+      { a: "Ghar Sabha",  b: "A satsang assembly held at home as a family" },// VERIFY
+      { a: "Katha",       b: "A spiritual discourse" },
+      { a: "Kirtan",      b: "A devotional song sung in praise of God" },
+      { a: "Karyakar",    b: "A volunteer who gives their time to serve" }   // VERIFY
+    ]
+  },
+
+  // -------------------------------------------------------------------------
+  // PILLAR 4 - SATPURUSH. The gurus and sants, matched to what they are
+  // known for.
+  //
+  // >>> CONTENT LEAD: READ THIS ONE BEFORE THE GALA. <<<
+  // This set carries the most risk, for two reasons:
+  //   1. These are short summaries of whole lives. Every one should be checked
+  //      by a senior volunteer, not just spell-checked.
+  //   2. The guru parampara below follows the BAPS Swaminarayan Sanstha
+  //      tradition. Other Swaminarayan groups understand the line of gurus
+  //      differently. If your group follows a different tradition, change or
+  //      remove this set rather than leaving it as it is.
+  // If in doubt about any single line, delete that line.
+  //
+  // >>> MEDIA TEAM: any pair can show a picture instead of text. Put the file
+  // path in "a" and add  isImage: true , like:
+  //     { a: "img/gurus/shastriji-maharaj.jpg", isImage: true,
+  //       b: "Shastriji Maharaj" },
+  // Keep the image files INSIDE this repo, in a folder called img/. Do NOT
+  // paste in a link to a photo on a website: the gala wifi may not work and
+  // every card would come up blank. Use respectful, officially published
+  // portraits only, and check with a senior volunteer first. <<<
+  // -------------------------------------------------------------------------
+  {
+    id: "satpurush",
+    name: "Satpurush",
+    tagline: "Gurus & sants",
+    accent: "orange",
+    description: "Each guru and sant, matched to what they are known for. Content lead: every line here still needs signing off.",
+    pairs: [
+      { a: "Bhagwan Swaminarayan",  b: "Born Ghanshyam; travelled India as the young yogi Nilkanth Varni" },  // VERIFY
+      { a: "Gunatitanand Swami",    b: "Served many years as mahant of the Junagadh mandir" },                // VERIFY
+      { a: "Bhagatji Maharaj",      b: "A tailor by trade from Mahuva who became a great devotee" },          // VERIFY
+      { a: "Shastriji Maharaj",     b: "Built the first BAPS mandirs, beginning at Bochasan" },               // VERIFY
+      { a: "Yogiji Maharaj",        b: "Began the children's and youth satsang activities" },                 // VERIFY
+      { a: "Pramukh Swami Maharaj", b: "Inspired Swaminarayan Akshardham and mandirs worldwide" },            // VERIFY
+      { a: "Mahant Swami Maharaj",  b: "The present guru of BAPS" },                                          // VERIFY
+      { a: "Gopalanand Swami",      b: "The senior sant appointed to guide the Satsang" },                    // VERIFY
+      { a: "Muktanand Swami",       b: "Known as the 'mother of the Satsang'" },                              // VERIFY
+      { a: "Brahmanand Swami",      b: "Poet-sant who also oversaw the building of mandirs" },                // VERIFY
+      { a: "Premanand Swami",       b: "Poet-sant renowned for his singing" },                                // VERIFY
+      { a: "Nishkulanand Swami",    b: "Poet-sant and carpenter who wrote the Bhaktachintamani" }             // VERIFY
+    ]
+  },
+
+  // -------------------------------------------------------------------------
+  // BONUS SET - Festivals and utsavs, matched to what they mark.
+  // The lightest set of the five, and the best one for guests who are new.
+  //
+  // >>> CONTENT LEAD: check each description matches how your group observes
+  // the festival. Some are marked slightly differently in different places.
   // -------------------------------------------------------------------------
   {
     id: "festivals",
-    name: "Festivals & Utsavs",
-    description: "Match each festival to what it marks. Expect some friendly arguing at the table over this one.",
+    name: "Festivals",
+    tagline: "Utsavs",
+    accent: "pink",
+    description: "Each festival, matched to what it marks. The friendliest set to start with — expect some friendly arguing at the table.",
     pairs: [
       { a: "Diwali",           b: "The festival of lights" },
       { a: "Annakut",          b: "A mountain of food offered to God" },
@@ -156,73 +213,6 @@ const CARD_SETS = [
       { a: "Chaturmas",        b: "Four especially sacred months" },          // VERIFY
       { a: "Vasant Panchami",  b: "Marks the beginning of spring" }           // VERIFY
     ]
-  },
-
-  // -------------------------------------------------------------------------
-  // SET 4 - Scriptures and books matched to what they are.
-  //
-  // >>> CONTENT LEAD: check every description below. These are short summaries
-  // of very large works, so make sure each one is fair as well as correct. <<<
-  // -------------------------------------------------------------------------
-  {
-    id: "scriptures",
-    name: "Scriptures & Books",
-    description: "Match each scripture to what it is. The toughest set for most players — read the cards carefully.",
-    pairs: [
-      { a: "Vachanamrut",     b: "The collected discourses of Bhagwan Swaminarayan" },  // VERIFY
-      { a: "Shikshapatri",    b: "A letter of verses on daily conduct" },               // VERIFY
-      { a: "Swamini Vato",    b: "The spiritual talks of Gunatitanand Swami" },         // VERIFY
-      { a: "Bhaktachintamani", b: "Nishkulanand Swami's account of Bhagwan Swaminarayan's life" }, // VERIFY
-      { a: "Bhagavad Gita",   b: "Bhagwan Krishna's teaching to Arjun" },
-      { a: "Ramayan",         b: "The story of Bhagwan Ram" },
-      { a: "Mahabharat",      b: "The great epic that contains the Bhagavad Gita" },
-      { a: "Upanishads",      b: "Ancient texts on the soul and God" },
-      { a: "Vedas",           b: "The oldest of the Hindu scriptures" },
-      { a: "Puranas",         b: "Ancient collections of stories of God" }
-    ]
-  },
-
-  // -------------------------------------------------------------------------
-  // SET 5 - Gurus and sants matched to what they are known for.
-  //
-  // >>> CONTENT LEAD: READ THIS BEFORE THE GALA. <<<
-  // This is the set that carries the most risk, for two reasons:
-  //   1. These are short summaries of whole lives. Every one should be checked
-  //      by a senior volunteer, not just spell-checked.
-  //   2. The guru parampara below follows the BAPS Swaminarayan Sanstha
-  //      tradition. Other Swaminarayan groups understand the line of gurus
-  //      differently. If your group follows a different tradition, change or
-  //      remove this set rather than leaving it as it is.
-  // If in doubt about any single line, delete that line.
-  //
-  // >>> MEDIA TEAM: you can add real portraits as a separate card set later.
-  // Any pair can show a picture instead of text by putting the file path in
-  // "a" and adding  isImage: true , like:
-  //     { a: "img/gurus/shastriji-maharaj.jpg", isImage: true,
-  //       b: "Shastriji Maharaj" },
-  // Keep the image files INSIDE this repo, in a folder called img/. Do NOT
-  // paste in a link to a photo on a website: the gala wifi may not work and
-  // every card would come up blank. Use respectful, officially published
-  // portraits only, and check with a senior volunteer first. <<<
-  // -------------------------------------------------------------------------
-  {
-    id: "gurus",
-    name: "Gurus & Sants",
-    description: "Match each guru or sant to what they are known for. Content lead: every line in this set still needs signing off.",
-    pairs: [
-      { a: "Bhagwan Swaminarayan",  b: "Born Ghanshyam; travelled India as the young yogi Nilkanth Varni" },   // VERIFY
-      { a: "Gunatitanand Swami",    b: "Served many years as mahant of the Junagadh mandir" },                 // VERIFY
-      { a: "Bhagatji Maharaj",      b: "A tailor by trade from Mahuva who became a great devotee" },           // VERIFY
-      { a: "Shastriji Maharaj",     b: "Built the first BAPS mandirs, beginning at Bochasan" },                // VERIFY
-      { a: "Yogiji Maharaj",        b: "Began the children's and youth satsang activities" },                  // VERIFY
-      { a: "Pramukh Swami Maharaj", b: "Inspired Swaminarayan Akshardham and mandirs worldwide" },             // VERIFY
-      { a: "Mahant Swami Maharaj",  b: "The present guru of BAPS" },                                           // VERIFY
-      { a: "Gopalanand Swami",      b: "The senior sant appointed to guide the Satsang" },                     // VERIFY
-      { a: "Muktanand Swami",       b: "Known as the 'mother of the Satsang'" },                                // VERIFY
-      { a: "Brahmanand Swami",      b: "Poet-sant who also oversaw the building of mandirs" },                 // VERIFY
-      { a: "Premanand Swami",       b: "Poet-sant renowned for his singing" },                                 // VERIFY
-      { a: "Nishkulanand Swami",    b: "Poet-sant and carpenter who wrote the Bhaktachintamani" }              // VERIFY
-    ]
   }
 ];
 
@@ -238,22 +228,26 @@ const CARD_SETS = [
 //                   Less time = you have to memorise faster.
 //   timeLimit       countdown in seconds. 0 means no time limit at all.
 //   shuffleEvery    after this many wrong guesses, the unmatched cards swap
-//                   places. 0 means never. This is the Expert twist.
+//                   places. 0 means never.
 //   peeks           how many times the player may reveal the whole board.
 //                   Each peek costs points, so it is a real decision.
+//
+// Expert is deliberately a SMALL board. It is not hard because there is more
+// to remember - it is hard because the clock is short, the cards flip back
+// almost immediately, and they keep moving. A small board keeps it winnable.
 
 const DIFFICULTIES = [
-  { id: "easy",   name: "Easy",   label: "Easy · 4 × 4",
-    columns: 4, rows: 4, pairs: 8,  peekMs: 1200, timeLimit: 0,   shuffleEvery: 0, peeks: 2 },
+  { id: "easy",   name: "Easy",   blurb: "Relaxed",
+    columns: 4, rows: 4, pairs: 8,  peekMs: 1400, timeLimit: 0,   shuffleEvery: 0, peeks: 2 },
 
-  { id: "medium", name: "Medium", label: "Medium · 5 × 4",
-    columns: 5, rows: 4, pairs: 10, peekMs: 950,  timeLimit: 150, shuffleEvery: 0, peeks: 1 },
+  { id: "medium", name: "Medium", blurb: "On the clock",
+    columns: 5, rows: 4, pairs: 10, peekMs: 1000, timeLimit: 180, shuffleEvery: 0, peeks: 1 },
 
-  { id: "hard",   name: "Hard",   label: "Hard · 6 × 6",
-    columns: 6, rows: 6, pairs: 18, peekMs: 700,  timeLimit: 300, shuffleEvery: 0, peeks: 1 },
+  { id: "hard",   name: "Hard",   blurb: "Big board",
+    columns: 6, rows: 4, pairs: 12, peekMs: 750,  timeLimit: 240, shuffleEvery: 0, peeks: 1 },
 
-  { id: "expert", name: "Expert", label: "Expert · 6 × 6",
-    columns: 6, rows: 6, pairs: 18, peekMs: 500,  timeLimit: 240, shuffleEvery: 3, peeks: 0 }
+  { id: "expert", name: "Expert", blurb: "Cards move",
+    columns: 4, rows: 4, pairs: 8,  peekMs: 450,  timeLimit: 75,  shuffleEvery: 2, peeks: 0 }
 ];
 
 // --- How points work -------------------------------------------------------
@@ -282,7 +276,7 @@ let seconds = 0;           // seconds since the first flip
 let score = 0;             // running points total
 let streak = 0;            // how many matches in a row, right now
 let bestStreak = 0;        // the longest run this game
-let mismatches = 0;        // wrong guesses this game (drives the Expert shuffle)
+let mismatches = 0;        // wrong guesses this game (drives the shuffle)
 let peeksLeft = 0;         // peeks the player has not used yet
 let timerId = null;        // id of the running clock, so we can stop it
 let idleTimerId = null;    // id of the attract-mode countdown
@@ -314,6 +308,7 @@ const statTime = document.getElementById("stat-time");
 const timeLabel = document.getElementById("time-label");
 const streakNote = document.getElementById("streak-note");
 const peekButton = document.getElementById("peek-button");
+const progressBar = document.getElementById("progress-bar");
 
 const startButton = document.getElementById("start-button");
 const newGameButton = document.getElementById("new-game-button");
@@ -382,11 +377,10 @@ function announce(message) {
   announcer.textContent = message;
 }
 
-// Write the chosen difficulty's rules out as one readable sentence, so the
-// player knows what they are letting themselves in for.
+// Write the chosen level's rules out as a short readable list.
 function describeDifficulty(difficulty) {
   const parts = [];
-  parts.push(difficulty.columns + " × " + difficulty.rows + " grid");
+  parts.push(difficulty.columns + " × " + difficulty.rows + " board");
   parts.push((difficulty.peekMs / 1000) + "s to memorise a wrong guess");
 
   parts.push(difficulty.timeLimit > 0
@@ -401,7 +395,7 @@ function describeDifficulty(difficulty) {
     ? difficulty.peeks + (difficulty.peeks === 1 ? " peek" : " peeks")
     : "no peeks");
 
-  return parts.join(" · ");
+  return parts.join("   ·   ");
 }
 
 
@@ -503,7 +497,7 @@ function playLoseSound() {
 // scores. Everything is wrapped in try/catch because some browsers block
 // storage in private mode, and a blocked save must never break the game.
 
-const SCORES_KEY = "memoryMatch.bestScores.v2";
+const SCORES_KEY = "memoryMatch.bestScores.v3";
 const MUTE_KEY = "memoryMatch.muted.v1";
 
 function loadScores() {
@@ -522,7 +516,7 @@ function saveScores(scores) {
   }
 }
 
-// One record per card set + difficulty, e.g. "gurus|hard".
+// One record per card set + difficulty, e.g. "satpurush|hard".
 function scoreKey(cardSetId, difficultyId) {
   return cardSetId + "|" + difficultyId;
 }
@@ -557,7 +551,7 @@ function recordScore(cardSetId, difficultyId, points, timeSeconds, moveCount) {
   return result;
 }
 
-// Draw the little leaderboard table for whichever card set is selected.
+// Draw the leaderboard table for whichever card set is selected.
 function renderLeaderboard() {
   const scores = loadScores();
   leaderboardSet.textContent = currentCardSet.name;
@@ -575,9 +569,10 @@ function renderLeaderboard() {
       best.moves === undefined ? "—" : best.moves
     ];
 
-    cells.forEach(function (value) {
+    cells.forEach(function (value, index) {
       const cell = document.createElement("td");
       cell.textContent = value;
+      if (index === 0) cell.className = "scores-name";
       row.appendChild(cell);
     });
 
@@ -599,16 +594,16 @@ function chooseGrid(cardSet, difficulty) {
   }
 
   // Walk the levels from biggest to smallest and take the first one that fits.
-  const fitting = DIFFICULTIES.slice().reverse().find(function (option) {
-    return cardSet.pairs.length >= option.pairs;
-  });
+  const fitting = DIFFICULTIES.slice()
+    .sort(function (a, b) { return b.pairs - a.pairs; })
+    .find(function (option) { return cardSet.pairs.length >= option.pairs; });
 
   if (!fitting) {
     // Even the smallest grid is too big. Play with whatever pairs exist, and
     // borrow the chosen level's rules so the game still feels right.
     const custom = Object.assign({}, difficulty, {
       id: "custom",
-      name: "Small",
+      name: "Short",
       columns: 4,
       rows: Math.ceil((cardSet.pairs.length * 2) / 4),
       pairs: cardSet.pairs.length
@@ -616,13 +611,13 @@ function chooseGrid(cardSet, difficulty) {
 
     return {
       difficulty: custom,
-      note: "“" + cardSet.name + "” has only " + cardSet.pairs.length +
+      note: cardSet.name + " has only " + cardSet.pairs.length +
             " pairs, so this round uses a smaller board."
     };
   }
 
   // Keep the rules of the level the player asked for (the fast flip-back, the
-  // countdown, the Expert shuffle) but use the grid that fits.
+  // countdown, the shuffle) but use the grid that fits.
   const adjusted = Object.assign({}, difficulty, {
     columns: fitting.columns,
     rows: fitting.rows,
@@ -631,7 +626,7 @@ function chooseGrid(cardSet, difficulty) {
 
   return {
     difficulty: adjusted,
-    note: "“" + cardSet.name + "” has only " + cardSet.pairs.length +
+    note: cardSet.name + " has only " + cardSet.pairs.length +
           " pairs, so this round is played on the " + fitting.columns + " × " +
           fitting.rows + " board."
   };
@@ -663,11 +658,11 @@ function buildDeck(cardSet, pairCount) {
 //   1. Save it in this repo as  img/logo.png  (keep it small, under ~40 KB)
 //   2. In style.css, find the ".card-back" rule and add:
 //        background-image: url("img/logo.png");
-//        background-size: 78%;
+//        background-size: 74%;
 //        background-position: center;
 //        background-repeat: no-repeat;
-//   3. In this function, delete the two lines that add the word and the script,
-//      leaving the empty wrapper.
+//   3. In this function, delete the two appendChild lines, leaving the empty
+//      wrapper behind.
 // Keep the file INSIDE the repo. Do NOT link to it on a website: the gala wifi
 // may not work and every card would come up blank. <<<
 function createLogoMark() {
@@ -717,9 +712,9 @@ function createCardElement(cardData, position, total) {
     image.alt = "";
     front.appendChild(image);
   } else {
-    // One-word prompts get the bigger serif treatment; sentence-length answers
-    // stay smaller so they fit. Anything long comes down a size again so it
-    // does not have to break across lines.
+    // One-word prompts get the bigger display treatment; sentence-length
+    // answers stay smaller so they fit. Anything long comes down a size again
+    // so it does not have to break across lines.
     if (!cardData.label.includes(" ")) front.classList.add("is-word");
     if (cardData.label.length >= 8) front.classList.add("is-long");
     front.textContent = cardData.label;
@@ -767,7 +762,7 @@ function buildBoard(cards, columns) {
 
 
 // ===========================================================================
-// PART 9 - THE EXPERT TWIST: MOVING THE CARDS MID-GAME
+// PART 9 - MOVING THE CARDS MID-GAME (the Expert twist)
 // ===========================================================================
 //
 // Matched pairs stay where they are. Everything still in play gets dealt into
@@ -814,7 +809,7 @@ function reshuffleBoard() {
     }
   });
 
-  streakNote.textContent = "The cards moved!";
+  setStreakNote("The cards moved", "warn");
   announce("The unmatched cards have moved to new places.");
   playPeekSound();
 }
@@ -891,9 +886,9 @@ function handleMatch(cardA, cardB) {
 
   playMatchSound(streak);
 
-  streakNote.textContent = streak >= 2
-    ? streak + " in a row!  +" + (POINTS_PER_MATCH + bonus)
-    : "+" + POINTS_PER_MATCH;
+  setStreakNote(streak >= 2
+    ? streak + " in a row   +" + (POINTS_PER_MATCH + bonus)
+    : "+" + POINTS_PER_MATCH, "good");
 
   announce("Match. " + pairsFound + " of " + pairsInGame + " pairs found.");
 
@@ -917,10 +912,10 @@ function handleMismatch(cardA, cardB) {
   cardB.classList.add("is-wrong");
   playMismatchSound();
 
-  streakNote.textContent = "−" + MISMATCH_PENALTY;
+  setStreakNote("−" + MISMATCH_PENALTY, "bad");
   announce("Not a match.");
 
-  // On Expert, every few wrong guesses the board rearranges itself.
+  // On the harder levels, every few wrong guesses the board rearranges itself.
   const shouldReshuffle = currentDifficulty.shuffleEvery > 0 &&
                           mismatches % currentDifficulty.shuffleEvery === 0;
 
@@ -952,6 +947,12 @@ function moveFocusToNextPlayableCard(fromCard) {
   if (playable) playable.focus();
 }
 
+// The little message under the scoreboard. "tone" colours it.
+function setStreakNote(text, tone) {
+  streakNote.textContent = text;
+  streakNote.className = "streak-note" + (tone ? " is-" + tone : "");
+}
+
 
 // ===========================================================================
 // PART 11 - THE PEEK
@@ -977,7 +978,7 @@ function usePeek() {
   });
 
   playPeekSound();
-  streakNote.textContent = "Peek  −" + PEEK_COST;
+  setStreakNote("Peek   −" + PEEK_COST, "warn");
   announce("Board revealed for a moment.");
 
   setTimeout(function () {
@@ -1003,8 +1004,8 @@ function updatePeekButton() {
   peekButton.hidden = false;
   peekButton.disabled = peeksLeft === 0;
   peekButton.textContent = peeksLeft > 0
-    ? "👁 Peek (" + peeksLeft + " left, −" + PEEK_COST + " pts)"
-    : "👁 No peeks left";
+    ? "Peek · " + peeksLeft + " left · −" + PEEK_COST
+    : "No peeks left";
 }
 
 
@@ -1051,6 +1052,10 @@ function updateStats() {
 
   // Turn the clock red for the last 20 seconds.
   statTime.parentElement.classList.toggle("is-urgent", timed && timeRemaining() <= 20);
+
+  // The bar under the scoreboard fills up as pairs are found.
+  const percent = pairsInGame === 0 ? 0 : (pairsFound / pairsInGame) * 100;
+  progressBar.style.width = percent + "%";
 }
 
 
@@ -1080,19 +1085,21 @@ function endGame(didWin) {
   resultMoves.textContent = moves;
   resultStreak.textContent = bestStreak;
 
+  resultScreen.classList.toggle("is-loss", !didWin);
+
   if (didWin) {
     resultTitle.textContent = "Jay Swaminarayan!";
     resultSub.textContent = timeBonus > 0
-      ? "Every pair found — including a " + timeBonus + " point speed bonus."
+      ? "Every pair found, including a " + timeBonus + " point speed bonus."
       : "You found every pair.";
 
     const records = recordScore(currentCardSet.id, currentDifficulty.id,
                                 score, seconds, moves);
     const badges = [];
-    if (records.newBestScore) badges.push("New high score!");
-    if (records.newBestTime) badges.push("New fastest time!");
-    if (records.newBestMoves) badges.push("New fewest moves!");
-    resultRecord.textContent = badges.join("   ");
+    if (records.newBestScore) badges.push("New high score");
+    if (records.newBestTime) badges.push("New fastest time");
+    if (records.newBestMoves) badges.push("New fewest moves");
+    resultRecord.textContent = badges.join("   ·   ");
 
     playWinSound();
     makeConfetti();
@@ -1116,7 +1123,7 @@ function endGame(didWin) {
   playAgainButton.focus();
 }
 
-const CONFETTI_COLOURS = ["#f0912b", "#d9ab53", "#f4dda1", "#8c2f1f", "#3f8f5f"];
+const CONFETTI_COLOURS = ["#f7941d", "#e0457b", "#8b5cf6", "#2ec4b6", "#f5c542"];
 
 function makeConfetti() {
   confettiBox.innerHTML = "";
@@ -1146,14 +1153,16 @@ function makeConfetti() {
 // PART 14 - THE SETTINGS PANEL
 // ===========================================================================
 
-// Build a row of pill-shaped choices out of real radio buttons, so the arrow
-// keys and screen readers work with no extra effort from us.
-function buildOptions(container, groupName, items, selectedId, onChange) {
+// Build a row of choices out of real radio buttons, so the arrow keys and
+// screen readers work with no extra effort from us.
+//   describe(item) returns the small grey line under the title, or "".
+function buildOptions(container, groupName, items, selectedId, describe, onChange) {
   container.innerHTML = "";
 
   items.forEach(function (item) {
     const label = document.createElement("label");
     label.className = "option";
+    if (item.accent) label.dataset.accent = item.accent;
 
     const input = document.createElement("input");
     input.type = "radio";
@@ -1167,8 +1176,8 @@ function buildOptions(container, groupName, items, selectedId, onChange) {
     input.autocomplete = "off";
     input.checked = item.id === selectedId;
 
-    // Modern browsers highlight the chosen pill on their own, but we also set
-    // a class so older tablets show the selection too.
+    // Modern browsers highlight the chosen option on their own, but we also
+    // set a class so older tablets show the selection too.
     if (input.checked) label.classList.add("is-selected");
 
     input.addEventListener("change", function () {
@@ -1179,21 +1188,27 @@ function buildOptions(container, groupName, items, selectedId, onChange) {
       onChange(item);
     });
 
-    const text = document.createElement("span");
-    text.textContent = item.label || item.name;
+    const title = document.createElement("span");
+    title.className = "option-title";
+    title.textContent = item.name;
+
+    const note = document.createElement("span");
+    note.className = "option-note";
+    note.textContent = describe(item);
 
     label.appendChild(input);
-    label.appendChild(text);
+    label.appendChild(title);
+    label.appendChild(note);
     container.appendChild(label);
   });
 }
 
-// Read the choice straight off the pills that are actually lit up.
+// Read the choice straight off the option that is actually selected.
 //
 // Browsers sometimes restore which radio was ticked when a page reloads, and
 // that restoration can happen AFTER we set the default. Rather than fight it,
-// we treat the lit pill as the truth: whatever the player can see selected is
-// what they get. This means the screen and the game can never disagree.
+// we treat the highlighted option as the truth: whatever the player can see
+// selected is what they get, so the screen and the game cannot disagree.
 function syncSelectionFromDom() {
   const chosenDifficulty = difficultyOptions.querySelector("input:checked");
   const chosenCardSet = cardSetOptions.querySelector("input:checked");
@@ -1209,11 +1224,17 @@ function syncSelectionFromDom() {
 function buildSettings() {
   buildOptions(difficultyOptions, "difficulty", DIFFICULTIES, wantedDifficulty.id,
     function (item) {
+      return item.columns + "×" + item.rows + " · " + item.blurb;
+    },
+    function (item) {
       wantedDifficulty = item;
       refreshSetDescription();
     });
 
   buildOptions(cardSetOptions, "cardset", CARD_SETS, currentCardSet.id,
+    function (item) {
+      return item.tagline;
+    },
     function (item) {
       currentCardSet = item;
       refreshSetDescription();
@@ -1286,7 +1307,10 @@ function newGame() {
   gameScreen.hidden = false;
   newGameButton.hidden = false;
   settingsButton.hidden = false;
-  streakNote.innerHTML = "&nbsp;";
+  setStreakNote(" ", "");
+
+  // Tint the game screen with the colour of the set being played.
+  gameScreen.dataset.accent = currentCardSet.accent || "orange";
 
   gameSetName.textContent = currentCardSet.name + " · " + currentDifficulty.name +
     " · " + currentDifficulty.columns + " × " + currentDifficulty.rows;
@@ -1294,7 +1318,7 @@ function newGame() {
   buildBoard(buildDeck(currentCardSet, pairsInGame), currentDifficulty.columns);
   updatePeekButton();
   updateStats();
-  renderLeaderboard();   // keep the panel showing THIS game's set, not the last one
+  renderLeaderboard();   // keep the panel showing THIS game's set
   stopAttractMode();
 
   announce("New game. " + pairsInGame + " pairs to find. " +
@@ -1310,9 +1334,8 @@ function newGame() {
 // starts flipping gently, to catch the eye of people walking past the table.
 
 function buildAttractStrip() {
-  // The four pillars from the logo, plus two more, so anyone walking past can
-  // see straight away what the game is about.
-  const faces = ["Shastra", "Siddhant", "Sanstha", "Satpurush", "Bhakti", "Seva"];
+  // The four pillars, so anyone walking past can see what the game is about.
+  const faces = ["Shastra", "Siddhant", "Sanstha", "Satpurush"];
 
   faces.forEach(function (face, index) {
     const card = document.createElement("div");
@@ -1321,14 +1344,14 @@ function buildAttractStrip() {
     const inner = document.createElement("div");
     inner.className = "card-inner";
     // Stagger the flips so they ripple along the row instead of moving as one.
-    inner.style.animationDelay = (index * 0.35) + "s";
+    inner.style.animationDelay = (index * 0.4) + "s";
 
     const back = document.createElement("div");
     back.className = "card-back";
     back.appendChild(createLogoMark());
 
     const front = document.createElement("div");
-    front.className = "card-front is-word";
+    front.className = "card-front is-word is-long";
     front.textContent = face;
 
     inner.appendChild(back);
@@ -1362,9 +1385,7 @@ function resetIdleTimer() {
 
 function applyMuteState() {
   muteToggle.setAttribute("aria-pressed", String(isMuted));
-  muteToggle.innerHTML = isMuted
-    ? '<span aria-hidden="true">🔇</span> Sound off'
-    : '<span aria-hidden="true">🔊</span> Sound on';
+  muteToggle.textContent = isMuted ? "Sound off" : "Sound on";
 }
 
 function toggleMute() {
