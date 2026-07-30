@@ -3,38 +3,40 @@
    Plain CSS. No frameworks, no build step, nothing loaded from the internet.
 
    DESIGN TEAM: every colour lives in the :root block below. Change it there
-   and the whole game changes. The look is "candlelit dinner": deep maroon,
-   warm saffron and gold, with cream text. Please keep text/background pairs
-   high-contrast - the tablets will be read across a table in low light.
+   and the whole game changes. The look follows the Dradh Priti logo - deep
+   navy with a warm orange script - lifted with pink, teal, violet and gold so
+   the table looks bright and inviting. Please keep text/background pairs
+   high-contrast: the tablets will be read across a table in low light.
    =========================================================================== */
 
 :root {
-  /* --- The palette ------------------------------------------------------ */
-  --night: #24090c;          /* darkest background */
-  --maroon-deep: #3a1114;
-  --maroon: #571a1a;
-  --maroon-soft: #6d2420;
-  --saffron: #f0912b;
-  --saffron-deep: #d2701a;
-  --gold: #d9ab53;
-  --gold-bright: #f4dda1;
-  --cream: #f8ecd6;          /* main text on dark */
-  --cream-dim: #cbb094;      /* secondary text on dark */
-  --parchment: #fbf2df;      /* the face of a flipped card */
-  --ink: #34120f;            /* text on parchment */
-  --green: #3f8f5f;
-  --green-deep: #1d4a31;
-  --green-pale: #e6f6ea;
-  --danger: #e5634d;
-  --focus: #ffd98a;          /* focus ring - bright, so it shows on dark */
+  /* --- The palette -------------------------------------------------------
+     Taken from the Dradh Priti logo: deep navy with a warm orange script.
+     The extra colours (pink, teal, violet, gold) are there to keep the page
+     lively - each card set and each difficulty gets its own accent. */
+  --night: #0c1026;          /* darkest background */
+  --navy-deep: #121834;
+  --navy: #1b2340;
+  --navy-soft: #2a3358;
+  --orange: #f47b20;         /* the "priti" orange from the logo */
+  --orange-deep: #d8600d;
+  --pink: #e0457b;
+  --teal: #2ec4b6;
+  --violet: #8b5cf6;
+  --gold: #f5c542;
+  --gold-bright: #ffe08a;
+  --cream: #f4f1ea;          /* main text on dark */
+  --cream-dim: #b9bdd4;      /* secondary text on dark */
+  --parchment: #fdfaf3;      /* the face of a flipped card */
+  --ink: #1a1f3d;            /* text on a card face */
+  --green: #2fa36b;
+  --green-deep: #12603f;
+  --green-pale: #e4f7ee;
+  --danger: #ef5350;
+  --focus: #ffe08a;          /* focus ring - bright, so it shows on dark */
 
   --radius: 18px;
-  --line: rgba(217, 171, 83, 0.34);   /* the gold hairline used everywhere */
-
-  /* The lotus motif on the back of every card. It is an SVG written directly
-     into this file as a data: URL, NOT a downloaded image, so it still works
-     with the wifi off. */
-  --lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23e8c67e' stroke-width='2.2' stroke-linecap='round' opacity='0.92'%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(30 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(90 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(120 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='8.5' ry='31' transform='rotate(150 50 50)'/%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  --line: rgba(245, 197, 66, 0.30);   /* the hairline used around panels */
 }
 
 * { box-sizing: border-box; }
@@ -49,11 +51,16 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   font-size: 16px;
   color: var(--cream);
+
+  /* Four coloured glows layered over a navy base. Stacked this way they blend
+     into each other, which is what gives the page its colour without any
+     image files. */
   background:
-    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(240, 145, 43, 0.20), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 88% 8%, rgba(217, 171, 83, 0.14), transparent 62%),
-    radial-gradient(ellipse 90% 60% at 50% 105%, rgba(87, 26, 26, 0.75), transparent 70%),
-    linear-gradient(170deg, var(--maroon-deep) 0%, var(--night) 55%, #1a0608 100%);
+    radial-gradient(ellipse 62% 46% at 10% -4%, rgba(244, 123, 32, 0.34), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 92% 6%,  rgba(224, 69, 123, 0.28), transparent 64%),
+    radial-gradient(ellipse 58% 46% at 84% 94%, rgba(46, 196, 182, 0.24), transparent 66%),
+    radial-gradient(ellipse 62% 50% at 8%  98%, rgba(139, 92, 246, 0.28), transparent 66%),
+    linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 52%, var(--night) 100%);
   background-attachment: fixed;
   min-height: 100vh;
 
@@ -119,24 +126,76 @@ body.is-dialog-open { overflow: hidden; }
   text-align: left;
 }
 
-/* A lotus medallion next to the title. */
-.brand-mark {
-  width: 50px;
-  height: 50px;
-  flex: none;
-  border-radius: 50%;
+/* ---------------------------------------------------------------------------
+   THE DRADH PRITI WORDMARK
+   Built from two pieces of text: "DRADH" in heavy capitals, with "priti" in a
+   script face sitting across it. No image file, so it works offline and it
+   stays sharp at any size.
+   --------------------------------------------------------------------------- */
+
+.logo-mark {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo-word {
+  display: block;
+  font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+/* The script word crosses the LOWER half of the capitals and runs off to the
+   right, the way it does in the logo. Sitting it low keeps "DRADH" readable
+   even on a small card. */
+.logo-script {
+  position: absolute;
+  left: 56%;
+  top: 64%;
+  transform: translate(-44%, -44%) rotate(-7deg);
+  font-family: "Segoe Script", "Brush Script MT", "Snell Roundhand",
+               "Apple Chancery", cursive;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--orange);
+  text-shadow: 0 2px 6px rgba(12, 16, 38, 0.75);
+}
+
+/* The header version, at a readable size. */
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--navy-soft), var(--navy-deep));
   border: 1px solid var(--line);
-  background:
-    var(--lotus) center / 74% no-repeat,
-    radial-gradient(circle at 50% 30%, var(--maroon-soft), var(--maroon-deep) 70%);
-  box-shadow: 0 0 22px rgba(240, 145, 43, 0.22);
+  box-shadow: 0 0 26px rgba(244, 123, 32, 0.18);
+}
+
+.logo-mark-big .logo-word { font-size: clamp(24px, 3.6vw, 34px); }
+.logo-mark-big .logo-script { font-size: clamp(24px, 3.6vw, 34px); }
+
+/* The four pillars, set out either side the way the logo does it. */
+.brand-pillars {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
 }
 
 .brand h1 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
-  font-size: clamp(23px, 3.4vw, 32px);
+  font-size: clamp(20px, 3vw, 27px);
   color: var(--gold-bright);
   letter-spacing: 0.6px;
 }
@@ -161,13 +220,13 @@ body.is-dialog-open { overflow: hidden; }
 
 .btn {
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   min-height: 50px;
   padding: 13px 26px;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--saffron), var(--saffron-deep));
-  color: #2b0d06;
+  background: linear-gradient(180deg, var(--orange), var(--orange-deep));
+  color: #1a0c02;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease;
@@ -214,17 +273,29 @@ main {
 }
 
 .panel {
+  position: relative;
   max-width: 800px;
   margin: 28px auto;
   padding: 30px 28px;
   background:
-    linear-gradient(165deg, rgba(109, 36, 32, 0.55), rgba(36, 9, 12, 0.72));
+    linear-gradient(165deg, rgba(42, 51, 88, 0.72), rgba(12, 16, 38, 0.82));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 226, 175, 0.10);
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 224, 138, 0.12);
   text-align: center;
+  overflow: hidden;
+}
+
+/* A thin band of colour along the top of every panel. */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--orange), var(--pink), var(--violet), var(--teal), var(--gold));
 }
 
 .panel h2 {
@@ -291,14 +362,32 @@ main {
 .option:hover { background: rgba(255, 245, 225, 0.12); }
 
 /* Two ways of showing the selected pill, so it still works on older tablets:
-   :has() on modern browsers, and the .is-selected class JavaScript adds. */
+   :has() on modern browsers, and the .is-selected class JavaScript adds.
+   Each pill sets its own --accent just below, so the colour follows whichever
+   one is picked. */
 .option:has(input:checked),
 .option.is-selected {
-  background: linear-gradient(180deg, var(--saffron), var(--saffron-deep));
-  border-color: var(--gold-bright);
-  color: #2b0d06;
-  box-shadow: 0 0 18px rgba(240, 145, 43, 0.35);
+  background: linear-gradient(180deg, var(--accent, var(--orange)),
+                                      rgba(0, 0, 0, 0.25));
+  border-color: #fff;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 20px var(--accent, var(--orange));
 }
+
+/* The four difficulties run from calm green up to hot red, so the jump in
+   difficulty is visible before you even read the labels. */
+#difficulty-options .option:nth-child(1) { --accent: var(--teal); }
+#difficulty-options .option:nth-child(2) { --accent: var(--gold); }
+#difficulty-options .option:nth-child(3) { --accent: var(--orange); }
+#difficulty-options .option:nth-child(4) { --accent: var(--pink); }
+
+/* Every card set gets its own colour too. */
+#cardset-options .option:nth-child(1) { --accent: var(--orange); }
+#cardset-options .option:nth-child(2) { --accent: var(--teal); }
+#cardset-options .option:nth-child(3) { --accent: var(--pink); }
+#cardset-options .option:nth-child(4) { --accent: var(--violet); }
+#cardset-options .option:nth-child(5) { --accent: var(--gold); }
 
 .option:has(input:focus-visible) {
   outline: 3px solid var(--focus);
@@ -396,7 +485,7 @@ main {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.4px;
-  color: var(--saffron);
+  color: var(--orange);
 }
 
 /* ---------------------------------------------------------------------------
@@ -467,33 +556,39 @@ main {
   overflow: hidden;
 }
 
-/* The card back: deep maroon, a gold lotus, and a fine gold ring inside the
-   edge (that is what the inset box-shadow draws). */
+/* The card back: the navy of the logo, with a warm glow behind the wordmark
+   and a fine gold ring inside the edge (that is the inset box-shadow).
+   MEDIA TEAM: to use the real logo image instead, see createLogoMark() in
+   script.js - it explains exactly what to add here. */
 .card-back {
   background:
-    var(--lotus) center / 58% no-repeat,
-    radial-gradient(circle at 50% 42%, rgba(240, 145, 43, 0.22), transparent 58%),
-    linear-gradient(155deg, var(--maroon-soft) 0%, var(--maroon) 45%, #360f10 100%);
+    radial-gradient(circle at 50% 44%, rgba(244, 123, 32, 0.30), transparent 62%),
+    linear-gradient(155deg, var(--navy-soft) 0%, var(--navy) 48%, var(--night) 100%);
   border: 1px solid var(--gold);
   box-shadow:
-    inset 0 0 0 3px rgba(36, 9, 12, 0.85),
-    inset 0 0 0 4px rgba(217, 171, 83, 0.45),
-    0 6px 16px rgba(0, 0, 0, 0.5);
+    inset 0 0 0 3px rgba(12, 16, 38, 0.9),
+    inset 0 0 0 4px rgba(245, 197, 66, 0.5),
+    0 6px 16px rgba(0, 0, 0, 0.55);
   transition: box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .card:hover:not([disabled]) .card-back {
-  filter: brightness(1.16);
+  filter: brightness(1.2) saturate(1.15);
   box-shadow:
-    inset 0 0 0 3px rgba(36, 9, 12, 0.85),
+    inset 0 0 0 3px rgba(12, 16, 38, 0.9),
     inset 0 0 0 4px var(--gold-bright),
-    0 10px 24px rgba(0, 0, 0, 0.6);
+    0 10px 26px rgba(0, 0, 0, 0.65);
 }
+
+/* The wordmark sized against the CARD's width, so it looks right on a big
+   4x4 card and on a small 6x6 one alike. */
+.card-back .logo-word   { font-size: 20cqw; }
+.card-back .logo-script { font-size: 18cqw; }
 
 /* The card front: what the player has to read and remember. */
 .card-front {
   transform: rotateY(180deg);
-  background: linear-gradient(170deg, #fffaf0, var(--parchment) 60%, #f2e4c8 100%);
+  background: linear-gradient(170deg, #fffdf8, var(--parchment) 60%, #f6efe0 100%);
   border: 1px solid var(--gold);
   color: var(--ink);
   text-align: center;
@@ -528,7 +623,7 @@ main {
   font-size: clamp(12px, 1.85vw, 20px);
   font-size: clamp(10px, 19cqw, 23px);
   font-weight: 400;
-  color: var(--maroon);
+  color: #7a3200;            /* warm brown-orange, still high contrast */
   letter-spacing: 0.3px;
 }
 
@@ -547,7 +642,7 @@ main {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(13px, 2.1vw, 21px);
   font-weight: 400;
-  color: var(--maroon);
+  color: #7a3200;
   background:
     radial-gradient(circle at 50% 33%, #fff 0 36%, transparent 37%),
     linear-gradient(180deg, #fff8e8, #f0e0c0);
@@ -616,7 +711,7 @@ main {
   margin: -4px 0 16px;
   font-weight: 700;
   letter-spacing: 0.4px;
-  color: var(--saffron);
+  color: var(--orange);
 }
 
 /* If the table is ever too wide for the screen, it scrolls on its own rather
@@ -710,7 +805,7 @@ main {
 .result-score span:first-child {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 62px;
-  color: var(--saffron);
+  color: var(--orange);
   text-shadow: 0 0 30px rgba(240, 145, 43, 0.5);
 }
 
@@ -738,7 +833,7 @@ main {
   min-height: 24px;
   margin: 0 0 22px;
   font-weight: 700;
-  color: var(--saffron);
+  color: var(--orange);
   text-shadow: 0 0 16px rgba(240, 145, 43, 0.4);
 }
 
@@ -793,6 +888,10 @@ main {
   width: 54px;
   height: 72px;
   perspective: 500px;
+
+  /* Same trick as the real cards: makes the wordmark on the back size itself
+     against the card's width. Without this the logo would come out invisible. */
+  container-type: inline-size;
 }
 
 .attract-card .card-inner { transition: none; }
@@ -804,7 +903,7 @@ main {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   font-weight: 400;
-  color: var(--maroon);
+  color: #7a3200;
 }
 
 .attract-strip.is-attracting .card-inner {

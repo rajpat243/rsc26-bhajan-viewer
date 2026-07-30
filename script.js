@@ -61,6 +61,16 @@ const CARD_SETS = [
     name: "Satsang Words",
     description: "Match each word to what it means. The friendliest set to start with, and a lovely one for guests who are new to satsang.",
     pairs: [
+      // --- The four pillars from the Dradh Priti logo ---------------------
+      // These four are the theme of the event, so they lead the set.
+      // >>> CONTENT LEAD: these are doctrinal terms, not everyday words.
+      // Please have a senior volunteer confirm the wording of all four. <<<
+      { a: "Shastra",   b: "The sacred scriptures" },                      // VERIFY
+      { a: "Siddhant",  b: "The core principles of the faith" },           // VERIFY
+      { a: "Sanstha",   b: "The organisation that upholds the satsang" },  // VERIFY
+      { a: "Satpurush", b: "The God-realised guru" },                      // VERIFY
+      { a: "Dradh Priti", b: "Firm, unshakeable love for God" },           // VERIFY
+
       { a: "Satsang",   b: "Keeping the company of the holy and the true" },
       { a: "Bhakti",    b: "Loving devotion to God" },
       { a: "Seva",      b: "Selfless service" },
@@ -645,6 +655,38 @@ function buildDeck(cardSet, pairCount) {
   return shuffle(cards);
 }
 
+// Build the "DRADH priti" wordmark out of two pieces of text, so the script
+// word can sit across the block capitals the way it does in the real logo.
+//
+// >>> MEDIA TEAM: this is a rebuild of the logo in text, not the real artwork.
+// If you want the actual logo file instead:
+//   1. Save it in this repo as  img/logo.png  (keep it small, under ~40 KB)
+//   2. In style.css, find the ".card-back" rule and add:
+//        background-image: url("img/logo.png");
+//        background-size: 78%;
+//        background-position: center;
+//        background-repeat: no-repeat;
+//   3. In this function, delete the two lines that add the word and the script,
+//      leaving the empty wrapper.
+// Keep the file INSIDE the repo. Do NOT link to it on a website: the gala wifi
+// may not work and every card would come up blank. <<<
+function createLogoMark() {
+  const logo = document.createElement("span");
+  logo.className = "logo-mark";
+
+  const word = document.createElement("span");
+  word.className = "logo-word";
+  word.textContent = "DRADH";
+
+  const script = document.createElement("span");
+  script.className = "logo-script";
+  script.textContent = "priti";
+
+  logo.appendChild(word);
+  logo.appendChild(script);
+  return logo;
+}
+
 // Build one card. Each card is a real <button>, which is what makes Tab, Enter
 // and Space work without us writing a single line of keyboard code.
 function createCardElement(cardData, position, total) {
@@ -659,9 +701,10 @@ function createCardElement(cardData, position, total) {
   const inner = document.createElement("span");
   inner.className = "card-inner";
 
-  // The back is the lotus pattern, drawn entirely in style.css.
+  // The back of every card carries the Dradh Priti wordmark.
   const back = document.createElement("span");
   back.className = "card-back";
+  back.appendChild(createLogoMark());
 
   // The front is the thing the player has to read and remember.
   const front = document.createElement("span");
@@ -1145,6 +1188,24 @@ function buildOptions(container, groupName, items, selectedId, onChange) {
   });
 }
 
+// Read the choice straight off the pills that are actually lit up.
+//
+// Browsers sometimes restore which radio was ticked when a page reloads, and
+// that restoration can happen AFTER we set the default. Rather than fight it,
+// we treat the lit pill as the truth: whatever the player can see selected is
+// what they get. This means the screen and the game can never disagree.
+function syncSelectionFromDom() {
+  const chosenDifficulty = difficultyOptions.querySelector("input:checked");
+  const chosenCardSet = cardSetOptions.querySelector("input:checked");
+
+  if (chosenDifficulty) {
+    wantedDifficulty = findById(DIFFICULTIES, chosenDifficulty.value) || wantedDifficulty;
+  }
+  if (chosenCardSet) {
+    currentCardSet = findById(CARD_SETS, chosenCardSet.value) || currentCardSet;
+  }
+}
+
 function buildSettings() {
   buildOptions(difficultyOptions, "difficulty", DIFFICULTIES, wantedDifficulty.id,
     function (item) {
@@ -1165,6 +1226,8 @@ function buildSettings() {
 // Show the blurb for the chosen set and the rules for the chosen level, plus a
 // warning if the board will have to shrink.
 function refreshSetDescription() {
+  syncSelectionFromDom();
+
   const plan = chooseGrid(currentCardSet, wantedDifficulty);
 
   difficultyRules.textContent = describeDifficulty(plan.difficulty);
@@ -1196,6 +1259,8 @@ function showStartScreen() {
 
 // Deal a brand new board using whatever is currently selected.
 function newGame() {
+  syncSelectionFromDom();
+
   const plan = chooseGrid(currentCardSet, wantedDifficulty);
   currentDifficulty = plan.difficulty;
 
@@ -1245,8 +1310,9 @@ function newGame() {
 // starts flipping gently, to catch the eye of people walking past the table.
 
 function buildAttractStrip() {
-  // Real words from the game, so passers-by can see what it is about.
-  const faces = ["Seva", "Bhakti", "Katha", "Prem", "Gnan", "Shanti"];
+  // The four pillars from the logo, plus two more, so anyone walking past can
+  // see straight away what the game is about.
+  const faces = ["Shastra", "Siddhant", "Sanstha", "Satpurush", "Bhakti", "Seva"];
 
   faces.forEach(function (face, index) {
     const card = document.createElement("div");
@@ -1259,6 +1325,7 @@ function buildAttractStrip() {
 
     const back = document.createElement("div");
     back.className = "card-back";
+    back.appendChild(createLogoMark());
 
     const front = document.createElement("div");
     front.className = "card-front is-word";
