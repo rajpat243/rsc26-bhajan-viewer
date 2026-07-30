@@ -2,58 +2,54 @@
    MEMORY MATCH · DRADH PRITI - styles
    Plain CSS. No frameworks, no build step, nothing loaded from the internet.
 
-   DESIGN TEAM: every colour and measurement lives in the :root block below.
-   Change it there and the whole app changes.
+   DESIGN TEAM: every colour lives in the :root block below. Change it there
+   and the whole game changes.
 
-   The look follows the Dradh Priti logo: deep navy surfaces, a warm orange
-   primary, and one accent colour per card set. Colour is used to MEAN
-   something (which pillar, which level) rather than for decoration, which is
-   what keeps it feeling like an app instead of a poster.
+   The look: the deep navy of the Dradh Priti logo, lit up with the warm
+   orange of the script plus pink, teal, violet and gold. Each pillar gets its
+   own colour, so the game feels bright and festive for the gala while the
+   text stays high-contrast and easy to read across a table.
    =========================================================================== */
 
 :root {
-  /* --- Surfaces (dark navy, from the logo background) -------------------- */
-  --bg: #0b0f1f;
-  --bg-2: #101528;
-  --surface: #151b32;
-  --surface-2: #1c2340;
-  --surface-3: #252d4e;
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-
-  /* --- Text -------------------------------------------------------------- */
-  --text: #eef1f8;
-  --text-dim: #a3abc4;
-  --text-faint: #6f7796;
+  /* --- Surfaces (navy, from the logo background) ------------------------- */
+  --night: #0c1026;
+  --navy-deep: #121834;
+  --navy: #1b2340;
+  --navy-soft: #2a3358;
 
   /* --- Brand + accents --------------------------------------------------- */
-  --primary: #f7941d;          /* the "priti" orange */
-  --primary-dark: #d97706;
-  --primary-ink: #23150a;      /* text that sits ON the orange */
+  --orange: #f47b20;         /* the "priti" orange */
+  --orange-deep: #d8600d;
+  --pink: #e0457b;
+  --teal: #2ec4b6;
+  --violet: #8b5cf6;
+  --gold: #f5c542;
+  --gold-bright: #ffe08a;
 
-  --amber: #f5b23c;
-  --violet: #9b7cf6;
-  --teal: #2fc4b2;
-  --orange: #f7941d;
-  --pink: #ec5f92;
+  /* --- Text -------------------------------------------------------------- */
+  --cream: #f6f2e8;
+  --cream-dim: #c3c8de;
+  --parchment: #fdfaf3;      /* the face of a flipped card */
+  --ink: #1a1f3d;            /* text on a card face */
 
-  --good: #34c98a;
-  --bad: #f4685f;
+  --green: #3ecf8e;
+  --green-deep: #0f5b3d;
+  --green-pale: #e7fbf1;
+  --danger: #ff6b5e;
 
   /* The accent for whatever is currently selected. Set per-element below. */
-  --accent: var(--primary);
+  --accent: var(--orange);
 
-  /* --- Shape and depth --------------------------------------------------- */
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.45);
-  --shadow-3: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --line: rgba(245, 197, 66, 0.30);   /* the gold hairline used everywhere */
+  --shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
 }
 
 /* Named accents, so JavaScript can just set data-accent="teal". */
-[data-accent="amber"]  { --accent: var(--amber); }
+[data-accent="amber"]  { --accent: var(--gold); }
 [data-accent="violet"] { --accent: var(--violet); }
 [data-accent="teal"]   { --accent: var(--teal); }
 [data-accent="orange"] { --accent: var(--orange); }
@@ -67,18 +63,20 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
-               "Helvetica Neue", sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--text);
+  color: var(--cream);
 
-  /* A calm navy base with two soft, low-opacity glows. Restrained on purpose:
-     the colour in this app comes from the content, not the wallpaper. */
+  /* Four coloured glows layered over a navy base. Stacked this way they blend
+     into each other, which is what gives the page its colour without any
+     image files at all. */
   background:
-    radial-gradient(ellipse 70% 50% at 8% -8%, rgba(247, 148, 29, 0.13), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 96% 4%, rgba(155, 124, 246, 0.12), transparent 62%),
-    linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 60%);
+    radial-gradient(ellipse 62% 46% at 10% -4%, rgba(244, 123, 32, 0.34), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 92% 6%,  rgba(224, 69, 123, 0.30), transparent 64%),
+    radial-gradient(ellipse 58% 46% at 84% 94%, rgba(46, 196, 182, 0.26), transparent 66%),
+    radial-gradient(ellipse 62% 50% at 8%  98%, rgba(139, 92, 246, 0.30), transparent 66%),
+    linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 52%, var(--night) 100%);
   background-attachment: fixed;
   min-height: 100vh;
 
@@ -88,8 +86,14 @@ body {
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
-  -webkit-font-smoothing: antialiased;
 }
+
+/* A serif face for headings gives the page a warmer, more formal feel than
+   the interface font. Both are already on every device - nothing to download. */
+.hero-title,
+.panel-head h3,
+.result-card h2,
+.brand-title { font-family: Georgia, "Times New Roman", serif; }
 
 body.is-dialog-open { overflow: hidden; }
 
@@ -104,9 +108,9 @@ body.is-dialog-open { overflow: hidden; }
   border: 0;
 }
 
-/* A clear focus ring for keyboard users, bright enough to see on navy. */
+/* A chunky, bright focus ring, easy to follow on a dark screen. */
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 3px solid var(--gold-bright);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -144,8 +148,8 @@ body.is-dialog-open { overflow: hidden; }
                "Apple Chancery", cursive;
   font-style: italic;
   font-weight: 700;
-  color: var(--primary);
-  text-shadow: 0 2px 6px rgba(11, 15, 31, 0.8);
+  color: var(--orange);
+  text-shadow: 0 2px 8px rgba(12, 16, 38, 0.85);
 }
 
 /* ---------------------------------------------------------------------------
@@ -156,9 +160,9 @@ body.is-dialog-open { overflow: hidden; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(16, 21, 40, 0.86);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--hairline);
+  background: rgba(18, 24, 52, 0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
 }
 
 .appbar-inner {
@@ -178,7 +182,15 @@ body.is-dialog-open { overflow: hidden; }
   min-width: 0;
 }
 
-.brand-logo { display: block; }
+/* The logo sits in its own little navy plaque with a gold edge. */
+.brand-logo {
+  display: block;
+  padding: 9px 14px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(160deg, var(--navy-soft), var(--navy-deep));
+  border: 1px solid var(--line);
+  box-shadow: 0 0 26px rgba(244, 123, 32, 0.22);
+}
 
 .logo-mark-big .logo-word   { font-size: 22px; }
 .logo-mark-big .logo-script { font-size: 22px; }
@@ -190,29 +202,31 @@ body.is-dialog-open { overflow: hidden; }
   font-weight: 700;
   letter-spacing: 1.3px;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--gold);
   white-space: nowrap;
 }
 
 .brand-divider {
   width: 1px;
   height: 34px;
-  background: var(--hairline-strong);
+  background: var(--line);
 }
 
 .brand-title {
   margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-  color: var(--text);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: var(--gold-bright);
 }
 
-.appbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
+.appbar-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+
+/* Once the buttons appear mid-game the bar gets crowded, so the "Memory Match"
+   title steps aside well before it can collide with them. */
+@media (max-width: 940px) {
+  .brand-divider,
+  .brand-title { display: none; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -222,100 +236,98 @@ body.is-dialog-open { overflow: hidden; }
 .btn {
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 10px 20px;
   border: 1px solid transparent;
-  border-radius: var(--r-sm);
+  border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease,
-              transform 0.1s ease, opacity 0.15s ease;
+  transition: filter 0.15s ease, background 0.15s ease,
+              border-color 0.15s ease, transform 0.1s ease;
 }
 
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: translateY(1px) scale(0.985); }
 
 .btn-primary {
-  background: var(--primary);
-  color: var(--primary-ink);
-  box-shadow: var(--shadow-1);
+  background: linear-gradient(180deg, var(--orange), var(--orange-deep));
+  color: #240f03;
+  box-shadow: 0 6px 20px rgba(244, 123, 32, 0.35);
 }
 
-.btn-primary:hover { background: #ffa733; }
+.btn-primary:hover { filter: brightness(1.1); }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--hairline);
-  color: var(--text-dim);
+  background: rgba(255, 245, 225, 0.06);
+  border-color: var(--line);
+  color: var(--cream);
 }
 
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text);
-}
+.btn-ghost:hover { background: rgba(255, 245, 225, 0.14); }
 
 .btn-lg {
-  font-size: 17px;
-  min-height: 56px;
-  padding: 16px 44px;
-  border-radius: var(--r-md);
+  font-size: 18px;
+  min-height: 60px;
+  padding: 18px 52px;
+  letter-spacing: 0.4px;
 }
 
-.btn-sm { min-height: 34px; padding: 6px 12px; font-size: 13px; }
+.btn-sm { min-height: 34px; padding: 6px 14px; font-size: 13px; }
 
 .btn:disabled { opacity: 0.4; cursor: default; }
-.btn:disabled:hover { background: rgba(255, 255, 255, 0.05); }
+.btn:disabled:hover { filter: none; background: rgba(255, 245, 225, 0.06); }
 
 /* ---------------------------------------------------------------------------
    LAYOUT
    --------------------------------------------------------------------------- */
 
-.shell {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 28px 20px 56px;
-}
+.shell { max-width: 1100px; margin: 0 auto; padding: 30px 20px 56px; }
 
 /* --- The hero at the top of the start screen ----------------------------- */
 
-.hero {
-  text-align: center;
-  max-width: 620px;
-  margin: 8px auto 30px;
-}
+.hero { text-align: center; max-width: 640px; margin: 8px auto 32px; }
 
 .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.2px;
+  font-weight: 800;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--orange);
 }
 
 .hero-title {
-  margin: 0 0 12px;
-  font-size: clamp(28px, 4.4vw, 40px);
-  font-weight: 700;
-  letter-spacing: -0.8px;
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4.6vw, 42px);
+  font-weight: 400;
+  letter-spacing: 0.2px;
   line-height: 1.15;
+  color: var(--gold-bright);
 }
 
-.hero-text {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 15.5px;
-}
+.hero-text { margin: 0; color: var(--cream-dim); font-size: 15.5px; }
 
 /* --- Panels -------------------------------------------------------------- */
 
 .card-panel {
-  background: var(--surface);
-  border: 1px solid var(--hairline);
+  position: relative;
+  background: linear-gradient(165deg, rgba(42, 51, 88, 0.72), rgba(12, 16, 38, 0.82));
+  border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 22px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-2);
+  padding: 26px 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 224, 138, 0.12);
+  overflow: hidden;
+}
+
+/* The band of colour along the top of every panel. */
+.card-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--orange), var(--pink), var(--violet), var(--teal), var(--gold));
 }
 
 .panel-head {
@@ -323,38 +335,34 @@ body.is-dialog-open { overflow: hidden; }
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .panel-head h3 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--gold);
 }
 
-.panel-hint {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-faint);
-}
+.panel-hint { margin: 0; font-size: 13px; color: var(--cream-dim); }
 
 .panel-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
-/* --- The option grids (card set + difficulty) ---------------------------- */
+/* --- The option tiles (card set + difficulty) ---------------------------- */
 
 .option-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
+  gap: 11px;
 }
 
 .option-grid-4 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
@@ -373,152 +381,155 @@ body.is-dialog-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 14px 16px;
-  min-height: 64px;
-  border: 1px solid var(--hairline);
+  padding: 15px 17px;
+  min-height: 66px;
+  border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: var(--surface-2);
+  background: rgba(255, 245, 225, 0.05);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease,
-              transform 0.1s ease;
+              box-shadow 0.2s ease, transform 0.1s ease;
 }
 
 .option:hover {
-  background: var(--surface-3);
-  border-color: var(--hairline-strong);
+  background: rgba(255, 245, 225, 0.12);
+  transform: translateY(-1px);
 }
 
-.option-title {
-  font-size: 15px;
-  font-weight: 650;
-  color: var(--text);
-}
-
-.option-note {
-  font-size: 12.5px;
-  color: var(--text-faint);
-}
+.option-title { font-size: 15.5px; font-weight: 700; color: var(--cream); }
+.option-note  { font-size: 12.5px; color: var(--cream-dim); }
 
 /* Two ways of showing the selected tile, so it still works on older tablets:
    :has() on modern browsers, and the .is-selected class JavaScript adds.
-   The colour comes from --accent, which each tile sets via data-accent. */
+   The glow colour comes from --accent, set per tile below. */
 .option:has(input:checked),
 .option.is-selected {
-  border-color: var(--accent);
-  background:
-    linear-gradient(180deg,
-      color-mix(in srgb, var(--accent) 18%, transparent),
-      transparent),
-    var(--surface-2);
-  box-shadow: 0 0 0 1px var(--accent) inset;
+  background: linear-gradient(180deg, var(--accent), rgba(0, 0, 0, 0.3));
+  border-color: #fff;
+  box-shadow: 0 0 24px var(--accent);
+  transform: translateY(-1px);
 }
 
 .option:has(input:checked) .option-title,
-.option.is-selected .option-title { color: #fff; }
+.option.is-selected .option-title {
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
 
 .option:has(input:checked) .option-note,
-.option.is-selected .option-note { color: var(--text-dim); }
-
-/* Older browsers ignore color-mix; this keeps the selected tile obvious. */
-@supports not (background: color-mix(in srgb, red 10%, blue)) {
-  .option:has(input:checked),
-  .option.is-selected { background: var(--surface-3); }
+.option.is-selected .option-note {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 .option:has(input:focus-visible) {
-  outline: 2px solid var(--primary);
+  outline: 3px solid var(--gold-bright);
   outline-offset: 3px;
 }
 
 /* The difficulty tiles run cool to hot, so the jump in difficulty is visible
    before you even read the labels. */
 #difficulty-options .option:nth-child(1) { --accent: var(--teal); }
-#difficulty-options .option:nth-child(2) { --accent: var(--amber); }
+#difficulty-options .option:nth-child(2) { --accent: var(--gold); }
 #difficulty-options .option:nth-child(3) { --accent: var(--orange); }
 #difficulty-options .option:nth-child(4) { --accent: var(--pink); }
 
-.rules-line {
-  margin: 16px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-  font-size: 13px;
-  color: var(--text-dim);
-  text-align: center;
-}
+/* Each card set keeps its own colour, matching the accent set in script.js. */
+#cardset-options .option:nth-child(1) { --accent: var(--gold); }
+#cardset-options .option:nth-child(2) { --accent: var(--violet); }
+#cardset-options .option:nth-child(3) { --accent: var(--teal); }
+#cardset-options .option:nth-child(4) { --accent: var(--orange); }
+#cardset-options .option:nth-child(5) { --accent: var(--pink); }
 
+.rules-line,
 .set-description {
-  margin: 16px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--text-dim);
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   text-align: center;
+  color: var(--cream-dim);
 }
 
-.start-row { text-align: center; margin: 28px 0 8px; }
+.rules-line { font-size: 13px; color: var(--gold); }
+.set-description { font-size: 14.5px; line-height: 1.55; }
+
+.start-row { text-align: center; margin: 30px 0 8px; }
 
 /* ---------------------------------------------------------------------------
    THE HUD (scoreboard on the game screen)
    --------------------------------------------------------------------------- */
 
 .hud {
-  background: var(--surface);
-  border: 1px solid var(--hairline);
+  position: relative;
+  background: linear-gradient(165deg, rgba(42, 51, 88, 0.72), rgba(12, 16, 38, 0.82));
+  border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 16px 18px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-2);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* The HUD's top band uses the colour of the set being played. */
+.hud::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--accent);
 }
 
 .hud-title {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   text-align: center;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
-.stat { text-align: center; }
+.stat {
+  text-align: center;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: rgba(255, 245, 225, 0.05);
+}
 
 .stat-label {
   display: block;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--cream-dim);
   margin-bottom: 2px;
 }
 
 .stat strong {
-  font-size: clamp(18px, 2.4vw, 23px);
+  font-size: clamp(18px, 2.5vw, 24px);
   font-weight: 700;
-  letter-spacing: -0.5px;
+  color: var(--gold-bright);
   font-variant-numeric: tabular-nums;   /* stops the clock jiggling */
 }
 
 /* The clock turns red and pulses in the last 20 seconds. */
+.stat.is-urgent { border-color: var(--danger); }
 .stat.is-urgent strong {
-  color: var(--bad);
+  color: var(--danger);
   animation: urgentPulse 1s ease-in-out infinite;
 }
 
 @keyframes urgentPulse { 50% { opacity: 0.4; } }
 
 .progress {
-  height: 4px;
-  margin: 14px 0 12px;
+  height: 5px;
+  margin: 16px 0 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
@@ -527,7 +538,8 @@ body.is-dialog-open { overflow: hidden; }
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--gold-bright));
+  box-shadow: 0 0 14px var(--accent);
   transition: width 0.35s ease;
 }
 
@@ -541,14 +553,15 @@ body.is-dialog-open { overflow: hidden; }
 
 .streak-note {
   margin: 0;
-  font-size: 13.5px;
-  font-weight: 650;
-  color: var(--text-faint);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--cream-dim);
 }
 
-.streak-note.is-good { color: var(--good); }
-.streak-note.is-bad  { color: var(--bad); }
-.streak-note.is-warn { color: var(--amber); }
+.streak-note.is-good { color: var(--green); text-shadow: 0 0 14px rgba(62, 207, 142, 0.5); }
+.streak-note.is-bad  { color: var(--danger); }
+.streak-note.is-warn { color: var(--gold); }
 
 /* ---------------------------------------------------------------------------
    THE BOARD AND THE CARDS
@@ -582,8 +595,6 @@ body.is-dialog-open { overflow: hidden; }
   container-type: inline-size;
 }
 
-/* Matched cards are disabled so the keyboard skips them. Browsers grey
-   disabled buttons out by default, which we do not want here. */
 .card[disabled] { cursor: default; opacity: 1; }
 
 /* The part that actually rotates. */
@@ -591,7 +602,7 @@ body.is-dialog-open { overflow: hidden; }
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.3, 1.1, 0.4, 1);
+  transition: transform 0.5s cubic-bezier(0.3, 1.15, 0.45, 1);
 }
 
 .card.is-face-up .card-inner,
@@ -613,20 +624,28 @@ body.is-dialog-open { overflow: hidden; }
   overflow: hidden;
 }
 
-/* The card back: the navy of the logo, with the wordmark on it.
+/* The card back: navy, a warm glow behind the wordmark, and a fine gold ring
+   inside the edge (that is what the inset box-shadow draws).
    MEDIA TEAM: to use the real logo image instead, see createLogoMark() in
    script.js - it explains exactly what to add here. */
 .card-back {
   background:
-    radial-gradient(circle at 50% 40%, rgba(247, 148, 29, 0.16), transparent 62%),
-    linear-gradient(160deg, var(--surface-3) 0%, var(--surface-2) 55%, #131a30 100%);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: var(--shadow-1);
-  transition: border-color 0.18s ease, transform 0.18s ease;
+    radial-gradient(circle at 50% 42%, rgba(244, 123, 32, 0.30), transparent 62%),
+    linear-gradient(155deg, var(--navy-soft) 0%, var(--navy) 48%, var(--night) 100%);
+  border: 1px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 3px rgba(12, 16, 38, 0.9),
+    inset 0 0 0 4px rgba(245, 197, 66, 0.5),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .card:hover:not([disabled]) .card-back {
-  border-color: var(--accent);
+  filter: brightness(1.2) saturate(1.15);
+  box-shadow:
+    inset 0 0 0 3px rgba(12, 16, 38, 0.9),
+    inset 0 0 0 4px var(--gold-bright),
+    0 10px 28px rgba(0, 0, 0, 0.65);
 }
 
 /* The wordmark sized against the CARD's width, so it looks right on a big
@@ -634,15 +653,14 @@ body.is-dialog-open { overflow: hidden; }
 .card-back .logo-word   { font-size: 20cqw; }
 .card-back .logo-script { font-size: 18cqw; }
 
-/* The card front: what the player has to read and remember. Light, so the
-   text is easy on the eyes across a dinner table. */
+/* The card front: warm parchment, so it is easy on the eyes across a table. */
 .card-front {
   transform: rotateY(180deg);
-  background: #f7f8fc;
-  border: 1px solid transparent;
-  color: #1a1f3d;
+  background: linear-gradient(170deg, #fffdf8, var(--parchment) 60%, #f6efe0 100%);
+  border: 1px solid var(--gold);
+  color: var(--ink);
   text-align: center;
-  font-weight: 550;
+  font-weight: 600;
 
   /* Two font-size lines on purpose. The first is a fallback for older
      browsers; the second (cqw = % of the card's width) is what modern
@@ -650,8 +668,8 @@ body.is-dialog-open { overflow: hidden; }
      the line and keeps the fallback. */
   font-size: clamp(10px, 1.25vw, 14.5px);
   font-size: clamp(8.5px, 13cqw, 15.5px);
-  line-height: 1.32;
-  box-shadow: var(--shadow-1);
+  line-height: 1.3;
+  box-shadow: inset 0 0 0 3px rgba(245, 197, 66, 0.25), 0 6px 18px rgba(0, 0, 0, 0.5);
 
   /* "anywhere" (rather than "break-word") is deliberate: it is the one that
      also lets the text shrink inside a flex box, which is what stops a long
@@ -667,56 +685,55 @@ body.is-dialog-open { overflow: hidden; }
   font-size: clamp(8px, 11cqw, 13.5px);
 }
 
-/* Single words are the prompt side, so they get the display treatment and
-   the accent colour of the set being played. */
+/* Single words are the prompt side, so they get the display treatment. */
 .card-front.is-word {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
   font-size: clamp(12px, 1.85vw, 20px);
   font-size: clamp(10px, 19cqw, 23px);
-  color: #0f1730;
-  letter-spacing: -0.2px;
+  color: #7a3200;
+  letter-spacing: 0.2px;
 }
 
 .card-front.is-word.is-long {
   font-size: clamp(10px, 1.35vw, 15px);
   font-size: clamp(8.5px, 13.5cqw, 18px);
-  letter-spacing: -0.3px;
+  letter-spacing: 0;
 }
 
-.card-front img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+.card-front img { max-width: 100%; max-height: 100%; border-radius: 9px; }
 
-/* A matched pair: green, and out of play. */
+/* A matched pair: green, glowing, and out of play. */
 .card.is-matched .card-front {
-  background: #e8f9f1;
-  border-color: var(--good);
-  color: #0d5c3e;
-  box-shadow: 0 0 0 2px rgba(52, 201, 138, 0.35), 0 0 18px rgba(52, 201, 138, 0.3);
-  animation: matchPulse 0.6s ease;
+  background: linear-gradient(170deg, #f2fdf7, var(--green-pale));
+  border-color: var(--green);
+  color: var(--green-deep);
+  box-shadow: inset 0 0 0 3px rgba(62, 207, 142, 0.3), 0 0 24px rgba(62, 207, 142, 0.5);
+  animation: matchPulse 0.7s ease;
 }
 
-.card.is-matched .card-front.is-word { color: #0d5c3e; }
+.card.is-matched .card-front.is-word { color: var(--green-deep); }
 
 @keyframes matchPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(52, 201, 138, 0.6); }
-  60%  { box-shadow: 0 0 0 12px rgba(52, 201, 138, 0); transform: rotateY(180deg) scale(1.05); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 201, 138, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(62, 207, 142, 0.65); }
+  55%  { box-shadow: 0 0 0 16px rgba(62, 207, 142, 0); transform: rotateY(180deg) scale(1.06); }
+  100% { box-shadow: 0 0 0 0 rgba(62, 207, 142, 0); }
 }
 
 /* A wrong guess: a short shake and a red edge. */
-.card.is-wrong { animation: shake 0.4s ease; }
+.card.is-wrong { animation: shake 0.42s ease; }
 
 .card.is-wrong .card-front {
-  border-color: var(--bad);
-  box-shadow: 0 0 0 2px rgba(244, 104, 95, 0.4);
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 3px rgba(255, 107, 94, 0.35), 0 0 22px rgba(255, 107, 94, 0.45);
 }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  18% { transform: translateX(-7px); }
-  38% { transform: translateX(6px); }
-  58% { transform: translateX(-4px); }
-  78% { transform: translateX(2px); }
+  18% { transform: translateX(-8px); }
+  38% { transform: translateX(7px); }
+  58% { transform: translateX(-5px); }
+  78% { transform: translateX(3px); }
 }
 
 /* The harder levels slide the unmatched cards to new places mid-game. */
@@ -724,7 +741,7 @@ body.is-dialog-open { overflow: hidden; }
 
 @keyframes reshuffle {
   0%   { transform: translateY(0) scale(1); }
-  40%  { transform: translateY(-12px) scale(0.92); }
+  40%  { transform: translateY(-14px) scale(0.9); }
   100% { transform: translateY(0) scale(1); }
 }
 
@@ -732,24 +749,20 @@ body.is-dialog-open { overflow: hidden; }
    LEADERBOARD
    --------------------------------------------------------------------------- */
 
-.leaderboard { max-width: 540px; margin: 26px auto 0; }
+.leaderboard { max-width: 560px; margin: 28px auto 0; }
 
 /* If the table is ever too wide for the screen, it scrolls on its own rather
    than pushing the whole page sideways. */
 .table-scroll { overflow-x: auto; }
 
-.scores {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14.5px;
-}
+.scores { width: 100%; border-collapse: collapse; font-size: 15px; }
 
 .scores th,
 .scores td {
-  padding: 10px 8px;
+  padding: 11px 8px;
   text-align: right;
   white-space: nowrap;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid rgba(245, 197, 66, 0.18);
 }
 
 .scores th:first-child,
@@ -757,14 +770,14 @@ body.is-dialog-open { overflow: hidden; }
 
 .scores th {
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--gold);
 }
 
-.scores td { font-variant-numeric: tabular-nums; color: var(--text-dim); }
-.scores .scores-name { color: var(--text); font-weight: 600; }
+.scores td { font-variant-numeric: tabular-nums; color: var(--cream-dim); }
+.scores .scores-name { color: var(--cream); font-weight: 700; }
 .scores tr:last-child td { border-bottom: none; }
 
 /* ---------------------------------------------------------------------------
@@ -779,91 +792,94 @@ body.is-dialog-open { overflow: hidden; }
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(8, 11, 24, 0.78);
+  background: rgba(10, 13, 30, 0.78);
   backdrop-filter: blur(6px);
 }
 
 .result-card {
   position: relative;
   z-index: 2;
-  width: min(100%, 430px);
+  width: min(100%, 440px);
   max-height: 92vh;
   overflow-y: auto;
-  padding: 34px 28px 28px;
+  padding: 36px 28px 28px;
   text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--hairline-strong);
+  background: linear-gradient(165deg, rgba(42, 51, 88, 0.96), rgba(14, 18, 40, 0.98));
+  border: 1px solid var(--gold);
   border-radius: 24px;
-  box-shadow: var(--shadow-3);
-  animation: popIn 0.4s cubic-bezier(0.2, 1.2, 0.4, 1);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72), 0 0 70px rgba(244, 123, 32, 0.22);
+  animation: popIn 0.42s cubic-bezier(0.2, 1.2, 0.4, 1);
 }
 
-/* A coloured bar across the top: orange for a win, red for a loss. */
+/* A band of colour across the top: the full spread for a win, red for a loss. */
 .result-card::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   height: 4px;
   border-radius: 24px 24px 0 0;
-  background: var(--primary);
+  background: linear-gradient(90deg,
+    var(--orange), var(--pink), var(--violet), var(--teal), var(--gold));
 }
 
-.result-screen.is-loss .result-card::before { background: var(--bad); }
+.result-screen.is-loss .result-card::before { background: var(--danger); }
 
 @keyframes popIn {
-  from { opacity: 0; transform: translateY(22px) scale(0.94); }
+  from { opacity: 0; transform: translateY(24px) scale(0.93); }
   to   { opacity: 1; transform: none; }
 }
 
 .result-card h2 {
   margin: 0 0 6px;
-  font-size: clamp(24px, 4.6vw, 30px);
-  font-weight: 700;
-  letter-spacing: -0.6px;
+  font-size: clamp(26px, 4.8vw, 33px);
+  font-weight: 400;
+  color: var(--gold-bright);
 }
 
-.result-sub { margin: 0 0 22px; color: var(--text-dim); font-size: 14.5px; }
+.result-sub { margin: 0 0 22px; color: var(--cream-dim); font-size: 14.5px; }
 
 .result-score { margin: 0 0 22px; line-height: 1; }
 
 .result-score span:first-child {
-  font-size: 60px;
-  font-weight: 800;
-  letter-spacing: -2.5px;
-  color: var(--primary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 62px;
+  color: var(--orange);
+  text-shadow: 0 0 34px rgba(244, 123, 32, 0.55);
   font-variant-numeric: tabular-nums;
 }
 
-.result-screen.is-loss .result-score span:first-child { color: var(--text-dim); }
+.result-screen.is-loss .result-score span:first-child {
+  color: var(--cream-dim);
+  text-shadow: none;
+}
 
 .result-score-label {
   display: block;
   margin-top: 8px;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2.2px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--cream-dim);
 }
 
 .result-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  padding: 16px 0;
+  gap: 8px;
   margin-bottom: 6px;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
 }
 
-.result-stats .stat strong { font-size: 17px; }
+.result-stats .stat { padding: 8px 4px; }
+.result-stats .stat strong { font-size: 18px; }
 
 .result-record {
   min-height: 22px;
-  margin: 14px 0 20px;
+  margin: 16px 0 20px;
   font-size: 13px;
-  font-weight: 700;
-  color: var(--primary);
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-shadow: 0 0 18px rgba(245, 197, 66, 0.45);
 }
 
 .result-buttons { display: flex; flex-direction: column; gap: 10px; }
@@ -883,7 +899,7 @@ body.is-dialog-open { overflow: hidden; }
 
 @keyframes confettiFall {
   0%   { transform: translateY(-12vh) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(108vh) rotate(720deg); opacity: 0.85; }
+  100% { transform: translateY(108vh) rotate(760deg); opacity: 0.85; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -893,19 +909,19 @@ body.is-dialog-open { overflow: hidden; }
 .attract-strip {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 11px;
   margin-top: 34px;
-  opacity: 0.35;
+  opacity: 0.4;              /* sits there quietly as decoration... */
   transition: opacity 0.9s ease;
   pointer-events: none;
 }
 
-.attract-strip.is-attracting { opacity: 1; }
+.attract-strip.is-attracting { opacity: 1; }   /* ...and lights up when idle */
 
 .attract-card {
   position: relative;
-  width: 64px;
-  height: 85px;
+  width: 66px;
+  height: 88px;
   perspective: 500px;
   container-type: inline-size;   /* so the wordmark on the back has a size */
 }
@@ -930,9 +946,9 @@ body.is-dialog-open { overflow: hidden; }
   .appbar-inner { padding: 10px 14px; }
   .brand-divider, .brand-title { display: none; }
   .shell { padding: 20px 12px 44px; }
-  .card-panel, .hud { padding: 16px 14px; border-radius: var(--r-md); }
+  .card-panel, .hud { padding: 18px 14px; border-radius: var(--r-md); }
   .option { min-height: 58px; padding: 12px 13px; }
-  .option-title { font-size: 14px; }
+  .option-title { font-size: 14.5px; }
   .btn-lg { width: 100%; padding: 16px 20px; }
 
   /* Cards get taller on a phone, because the answer side is a whole sentence
@@ -942,8 +958,8 @@ body.is-dialog-open { overflow: hidden; }
 }
 
 @media (max-width: 420px) {
-  .stats { grid-template-columns: repeat(2, 1fr); gap: 12px 8px; }
-  .result-stats { grid-template-columns: repeat(2, 1fr); gap: 12px 6px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .result-stats { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ---------------------------------------------------------------------------
