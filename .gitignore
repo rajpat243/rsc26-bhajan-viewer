@@ -1,0 +1,5 @@
+# Local editor / tooling settings - not part of the project
+.claude/
+
+# macOS finder junk
+.DS_Store
