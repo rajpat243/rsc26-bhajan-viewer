@@ -377,10 +377,28 @@ function announce(message) {
   announcer.textContent = message;
 }
 
+// Keep cards large enough to read on a phone. The pair count and difficulty
+// rules stay the same; only the board flows into more rows.
+function getBoardLayout(difficulty) {
+  let columns = difficulty.columns;
+
+  if (window.matchMedia("(max-width: 340px)").matches) {
+    columns = Math.min(columns, 3);
+  } else if (window.matchMedia("(max-width: 720px)").matches) {
+    columns = Math.min(columns, 4);
+  }
+
+  return {
+    columns: columns,
+    rows: Math.ceil((difficulty.pairs * 2) / columns)
+  };
+}
+
 // Write the chosen level's rules out as a short readable list.
 function describeDifficulty(difficulty) {
   const parts = [];
-  parts.push(difficulty.columns + " × " + difficulty.rows + " board");
+  const layout = getBoardLayout(difficulty);
+  parts.push(layout.columns + " × " + layout.rows + " board");
   parts.push((difficulty.peekMs / 1000) + "s to memorise a wrong guess");
 
   parts.push(difficulty.timeLimit > 0
@@ -1270,7 +1288,7 @@ function showStartScreen() {
   newGameButton.hidden = true;
   settingsButton.hidden = true;
   confettiBox.innerHTML = "";
-  document.body.classList.remove("is-dialog-open");
+  document.body.classList.remove("is-dialog-open", "is-game-active");
 
   buildSettings();
   renderLeaderboard();
@@ -1303,6 +1321,7 @@ function newGame() {
   resultScreen.hidden = true;
   confettiBox.innerHTML = "";
   document.body.classList.remove("is-dialog-open");
+  document.body.classList.add("is-game-active");
   startScreen.hidden = true;
   gameScreen.hidden = false;
   newGameButton.hidden = false;
@@ -1312,10 +1331,11 @@ function newGame() {
   // Tint the game screen with the colour of the set being played.
   gameScreen.dataset.accent = currentCardSet.accent || "orange";
 
+  const boardLayout = getBoardLayout(currentDifficulty);
   gameSetName.textContent = currentCardSet.name + " · " + currentDifficulty.name +
-    " · " + currentDifficulty.columns + " × " + currentDifficulty.rows;
+    " · " + boardLayout.columns + " × " + boardLayout.rows;
 
-  buildBoard(buildDeck(currentCardSet, pairsInGame), currentDifficulty.columns);
+  buildBoard(buildDeck(currentCardSet, pairsInGame), boardLayout.columns);
   updatePeekButton();
   updateStats();
   renderLeaderboard();   // keep the panel showing THIS game's set
